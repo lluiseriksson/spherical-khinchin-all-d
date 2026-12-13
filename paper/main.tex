@@ -52,10 +52,10 @@ c_{d,\infty}(q), & q_d^* \le q < 2,
 \end{cases}
 \]
 for every integer $d \ge 1$ and every $q \in (-(d-1), 2)$, where $c_{d,2}(q) = \|(\xi_1+\xi_2)/\sqrt{2}\|_q$ and $c_{d,\infty}(q) = \|G_d/\sqrt{d}\|_q$ for $G_d \sim \mathcal{N}(0, I_d)$.
-For every $d \ge 5$, the Haagerup transition $q_d^*$ is unique, lies strictly inside $(-(d-1), -(d-2))$, and obeys the exponential asymptotic $d - 1 + q_d^* = (1 + O(d^{-1}))\sqrt{d/(2\pi)}(2/e)^{d/2}$.
-Our proof combines four new mechanisms: (1) a three line universal pointwise hypergeometric domination theorem covering dominant weights across the entire phase transition strip $p = -q \in [d-2, d-1)$ in every dimension $d \ge 2$ without induction; (2) a direct two line rotational invariance coupling and two endpoint concavity proof of the Nazarov and Podkorytov induction base for all $d \ge 6$ and $p \in [d-4, d-2]$, paired with a superharmonic projection split on $[1, 6/5]$ for $d = 5$; (3) a uniform analytic Bessel integral theorem combining exact Rayleigh cumulants, a quadratic shift Laplace bound with exact $s$ monotonicity, a self contained polynomial Sturm lower bound $j_{\nu,1} > t_1 + \frac{31}{20}t_1^{1/3}$, and Sonin's envelope to close all $d \ge 50$ simultaneously in closed form; and (4) rigorous zero float Arb ball certification of the finite intermediate range $10 \le d \le 49$ and the six small dimensions $d \in \{3, 5, 6, 7, 8, 9\}$.
+For every $d \ge 3$, the Haagerup transition $q_d^*$ is the unique solution of $c_{d,2}(q) = c_{d,\infty}(q)$ on all of $(-(d-1), 2)$; for every $d \ge 5$, it lies strictly inside $(-(d-1), -(d-2))$ and obeys the exponential asymptotic $d - 1 + q_d^* = (1 + O(d^{-1}))\sqrt{d/(2\pi)}(2/e)^{d/2}$.
+Our proof combines five mechanisms: (1) a global Laplace integral single inflection argument establishing $c_{d,\infty}(q) < c_{d,2}(q)$ throughout $(q_d^*, 2)$ and uniqueness of $q_d^*$ for all $d \ge 3$; (2) a three line universal pointwise hypergeometric domination theorem covering dominant weights across the entire phase transition strip $p = -q \in [d-2, d-1)$ in every dimension $d \ge 2$ without induction; (3) a direct two line rotational invariance coupling and two endpoint concavity proof of the Nazarov and Podkorytov induction base for all $d \ge 6$ and $p \in [d-4, d-2]$, paired with a superharmonic projection split on $[1, 6/5]$ for $d = 5$; (4) a uniform analytic Bessel integral theorem combining exact Rayleigh cumulants, a quadratic shift Laplace bound with exact $s$ monotonicity, a self contained polynomial Sturm lower bound $j_{\nu,1} > t_1 + \frac{31}{20}t_1^{1/3}$, and Sonin's envelope to close all $d \ge 50$ simultaneously in closed form; and (5) rigorous zero float Arb ball certification of the finite intermediate range $10 \le d \le 49$ and the six small dimensions $d \in \{3, 5, 6, 7, 8, 9\}$ with all box grids and enclosure rules specified explicitly.
 As a geometric consequence, we recover Brzezinski's codimension $m$ slicing theorem for products of Euclidean balls $(\B^m)^n$ ($m \ge 3$) inside a sharp continuous negative moment scale and explain why the Haagerup transition $q_{m+2}^*$ lies above, exactly at, or strictly below the volume exponent $-m$ according to whether $m = 1$, $m = 2$, or $m \ge 3$.
-All algebraic certificates, sign regimes, and monotonicity inequalities are independently checked by a zero float Arb verifier, a 50 digit \texttt{mpmath} suite, adversarial \texttt{pytest} controls, and 31 pure \texttt{Init} Lean 4.36.0 theorems.
+All computer assisted bounds, numerical cross checks, and discrete algebraic cores are archived in a companion MIT repository with a 256 bit Arb verifier, a 50 digit \texttt{mpmath} suite, adversarial \texttt{pytest} controls, and 32 pure \texttt{Init} Lean 4.36.0 integer and discrete core theorems.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -133,17 +133,19 @@ $d \ge 6$ & $-(d-1) + o(1)$ & $-(d-1) < q < 2$ & Theorem~\ref{thm:main} (all $-(
 \end{tabular}
 \end{table}
 
-Our second theorem characterizes the exact location, uniqueness, and exponential asymptotic decay of the Haagerup phase transition $q_d^* = -p_d^*$ across all dimensions $d \ge 5$.
+Our second theorem characterizes the global comparison between $c_{d,2}(q)$ and $c_{d,\infty}(q)$ across the full range $q \in (-(d-1), 2)$ for every $d \ge 3$, as well as the exact location and exponential asymptotic decay of the Haagerup phase transition $q_d^* = -p_d^*$.
 
-\begin{theorem}[Structure and Exponential Asymptotics of $q_d^*$]\label{thm:phase}
-Define $D_d(p) := C_{d,2}(p) / C_{d,\infty}(p)$ for $p \in (0, d-1)$.
+\begin{theorem}[Global Comparison, Uniqueness, and Asymptotics of $q_d^*$]\label{thm:phase}
+For every integer $d \ge 3$, extend \eqref{eq:Cd2} and \eqref{eq:Cdinf} analytically to $p \in [-2, d-1)$ and set $D_d(p) := C_{d,2}(p) / C_{d,\infty}(p)$, so that $c_{d,\infty}(q)/c_{d,2}(q) = D_d(-q)^{-1/q}$ for $q \in (-(d-1), 2) \setminus \{0\}$ and $c_{d,\infty}(0)/c_{d,2}(0) = \exp((\log D_d)'(0))$.
 \begin{enumerate}
-\item At the harmonic exponent $p = d - 2$, one has the exact closed form $C_{d,2}(d-2) = 2^{(d-2)/2}$ and $D_d(d-2) = 2^{d-2}\Gamma(d/2)\, d^{-(d-2)/2}$, obeying the strict dimensional trichotomy
+\item At the harmonic exponent $p = d - 2$, one has the exact closed forms $C_{d,2}(d-2) = 2^{(d-2)/2}$ and $D_d(d-2) = 2^{d-2}\Gamma(d/2)\, d^{-(d-2)/2}$, obeying the strict dimensional trichotomy
 \[
 D_3(1) = \sqrt{\frac{\pi}{3}} > 1, \qquad D_4(2) = 1, \qquad D_d(d-2) < 1 \quad \text{for every } d \ge 5.
 \]
-\item For every $d \ge 5$, the function $p \mapsto \log D_d(p)$ is strictly convex and strictly increasing on $[d-2, d-1)$, with $(\log D_d)''(p) > \frac{3}{4} - \frac{1}{4}(\frac{\pi^2}{6}-1) > 0.58$ and $(\log D_d)'(d-2) > \frac{1}{2}(\log 2 - \frac{2}{d}) > 0$.
-Consequently, $D_d(p) = 1$ admits a unique solution $p_d^* \in (d-2, d-1)$, and $D_d(p) < 1$ on $[d-4, p_d^*)$ while $D_d(p) > 1$ on $(p_d^*, d-1)$.
+\item For every integer $d \ge 3$, $(\log D_d)''(p)$ changes sign at most once on $(-2, d-1)$ (from negative to positive) and $(\log D_d)'(0) < -\frac{d^2(d-3) + 1}{4 d^2 (d - 1)^2} < 0$.
+Consequently, $h(p) := \log D_d(p)$ vanishes at exactly three points in $[-2, d-1)$, namely $p = -2$, $p = 0$, and a unique positive root $p_d^* \in (0, d-1)$ with $h'(p_d^*) > 0$, satisfying $h > 0$ on $(-2, 0)$, $h < 0$ on $(0, p_d^*)$, and $h > 0$ on $(p_d^*, d-1)$.
+Equivalently, $q_d^* := -p_d^*$ is the unique solution of $c_{d,2}(q) = c_{d,\infty}(q)$ on all of $(-(d-1), 2)$, with $c_{d,2}(q) < c_{d,\infty}(q)$ on $(-(d-1), q_d^*)$ and $c_{d,\infty}(q) < c_{d,2}(q)$ on all of $(q_d^*, 2)$.
+By Part~(1), $q_3^* \in (-1, 0)$, $q_4^* = -2$, and for every $d \ge 5$ one has $p_d^* \in (d-2, d-1)$ and $D_d(p) < 1$ on all of $(0, p_d^*)$ (in particular, throughout $[d-4, d-2]$).
 \item As $d \to \infty$, the distance from the singular endpoint $-(d-1)$ decays exponentially:
 \begin{equation}\label{eq:pstar-asymp}
 d - 1 + q_d^* = d - 1 - p_d^* = \bigl(1 + O(d^{-1})\bigr)\sqrt{\frac{d}{2\pi}}\,\Bigl(\frac{2}{e}\Bigr)^{d/2}.
@@ -207,17 +209,22 @@ In Section~\ref{sec:analytic-bessel}, we prove \eqref{eq:psi-target} completely 
 In Section~\ref{sec:small-d}, we close the six remaining small dimensions $d \in \{3, 5, 6, 7, 8, 9\}$ via non singular reductions, pointwise plus Lipschitz Arb quadrature, and H\"older interpolation on $[2, 8/3]$ and $[8/3, 4]$ (plus $[7/5, 2]$ for $d = 5$ on $[1, 6/5]$).
 \end{enumerate}
 
-All computer assisted bounds are restricted to explicit compact parameter ranges with positive certified margins and are verified through four independent layers documented in Section~\ref{sec:provenance}: a zero float Arb verifier (\texttt{AST (0, 0, 0)}), a 50 digit \texttt{mpmath} verifier, an adversarial \texttt{pytest -W error} test suite, and 31 pure \texttt{Init} Lean 4.36.0 kernel proofs.
+All computer assisted bounds are restricted to explicit compact parameter ranges with positive certified margins and fully documented grids and enclosure formulas; they are cross checked across four layers using distinct arithmetic engines detailed in Section~\ref{sec:provenance}: a zero float 256 bit Arb verifier, a 50 digit \texttt{mpmath} verifier, an adversarial \texttt{pytest -W error} test suite, and 32 pure \texttt{Init} Lean 4.36.0 integer and discrete core proofs.
 
-\section{Phase Transition Location and Exponential Asymptotics}\label{sec:phase}
+\section{Global Comparison, Phase Transition, and Asymptotics}\label{sec:phase}
 
-In this section we prove Theorem~\ref{thm:phase} and record the monotonicity of $D_3(p)$ on $[1, 2)$ needed for $d = 3$.
+In this section we prove Theorem~\ref{thm:phase}, establishing both the global uniqueness of $q_d^*$ on $(-(d-1), 2)$ and the strict Gaussian dominance $D_d(p) < 1$ throughout $(0, p_d^*)$ for every $d \ge 3$ purely analytically.
 
 \begin{proof}[Proof of Theorem~\ref{thm:phase}]
-From \eqref{eq:Cd2} and \eqref{eq:Cdinf},
+From \eqref{eq:Cd2} and \eqref{eq:Cdinf}, valid analytically on $p \in [-2, d-1)$,
 \begin{equation}\label{eq:Dd-formula}
 D_d(p) = \frac{C_{d,2}(p)}{C_{d,\infty}(p)} = \Bigl(\frac{4}{d}\Bigr)^{p/2}\frac{\Gamma(d/2)^2\,\Gamma(d - p - 1)}{\Gamma\bigl((d - p)/2\bigr)^2\,\Gamma(d - p/2 - 1)}.
 \end{equation}
+Applying Legendre's duplication formula $\Gamma(d - p - 1) = \pi^{-1/2} 2^{d - p - 2} \Gamma((d-p-1)/2)\Gamma((d-p)/2)$ simplifies \eqref{eq:Dd-formula} to the three Gamma form
+\begin{equation}\label{eq:Dd-dup}
+D_d(p) = d^{-p/2}\,\frac{2^{d-2}\,\Gamma(d/2)^2}{\sqrt{\pi}} \cdot \frac{\Gamma\bigl((d - p - 1)/2\bigr)}{\Gamma\bigl((d - p)/2\bigr)\,\Gamma(d - 1 - p/2)}.
+\end{equation}
+By the duplication identity $\Gamma(d-1) = \pi^{-1/2} 2^{d-2}\Gamma((d-1)/2)\Gamma(d/2)$, direct substitution gives $D_d(0) = 1$ and $D_d(-2) = d \cdot \frac{(d-1)/2}{(d/2)(d-1)} = 1$, matching $C_{d,2}(0) = C_{d,\infty}(0) = C_{d,2}(-2) = C_{d,\infty}(-2) = 1$.
 
 \emph{Part 1 (Exact harmonic evaluation and trichotomy).}
 Setting $p = d - 2$ in \eqref{eq:Cd2} gives $C_{d,2}(d-2) = 2^{(d-2)/2}\Gamma(d/2)\Gamma(1)/(\Gamma(1)\Gamma(d/2)) = 2^{(d-2)/2}$, and setting $p = d - 2$ in \eqref{eq:Dd-formula} yields $D_d(d-2) = 2^{d-2}\Gamma(d/2)\, d^{-(d-2)/2}$.
@@ -226,33 +233,78 @@ For every $d \ge 3$, the two step ratio satisfies
 \[
 \frac{D_{d+2}(d)}{D_d(d-2)} = \frac{2^d\,\Gamma(d/2 + 1)\, d^{(d-2)/2}}{2^{d-2}\,\Gamma(d/2)\,(d+2)^{d/2}} = \frac{2}{(1 + 2/d)^{d/2}} < 1,
 \]
-because the two term binomial expansion gives $(1 + 2/d)^d \ge 1 + 2 + 2(d - 1)/d = 5 - 2/d > 4$ for every $d \ge 3$ (formalized constructively in Lean as \texttt{critical\_ratio\_step\_d\_ge\_3}).
+because the two term binomial expansion gives $(1 + 2/d)^d \ge 1 + 2 + 2(d - 1)/d = 5 - 2/d > 4$ for every $d \ge 3$ (integer core formalized in Lean as \texttt{critical\_ratio\_step\_d\_ge\_3}).
 By induction from $d = 5$ and $d = 6$, we obtain $D_d(d-2) < 1$ for every $d \ge 5$.
 
-\emph{Part 2 (Convexity and uniqueness of $p_d^*$ for $d \ge 5$).}
-Differentiating $\log D_d(p)$ in \eqref{eq:Dd-formula} twice gives, with $\psi = (\log\Gamma)'$ and $\psi_1 = \psi'$,
+\emph{Part 2 (Global single inflection, negative slope at $0$, and uniqueness on $(-(d-1), 2)$).}
+Let $h(p) := \log D_d(p)$ on $[-2, d-1)$, with $\psi = (\log\Gamma)'$ and $\psi_1 = \psi'$.
+Differentiating \eqref{eq:Dd-dup} twice with respect to $p$ gives
 \begin{align}
-(\log D_d)'(p) &= \frac{1}{2}\log\frac{4}{d} - \psi(d - p - 1) + \psi\Bigl(\frac{d - p}{2}\Bigr) + \frac{1}{2}\psi\Bigl(d - \frac{p}{2} - 1\Bigr), \label{eq:logD-prime} \\
-(\log D_d)''(p) &= \psi_1(d - p - 1) - \frac{1}{2}\psi_1\Bigl(\frac{d - p}{2}\Bigr) - \frac{1}{4}\psi_1\Bigl(d - \frac{p}{2} - 1\Bigr). \label{eq:logD-pp}
+h'(p) &= -\frac{1}{2}\log d - \frac{1}{2}\psi\Bigl(\frac{d - p - 1}{2}\Bigr) + \frac{1}{2}\psi\Bigl(\frac{d - p}{2}\Bigr) + \frac{1}{2}\psi\Bigl(d - 1 - \frac{p}{2}\Bigr), \label{eq:logD-prime} \\
+h''(p) &= \frac{1}{4}\psi_1\Bigl(\frac{d - p - 1}{2}\Bigr) - \frac{1}{4}\psi_1\Bigl(\frac{d - p}{2}\Bigr) - \frac{1}{4}\psi_1\Bigl(d - 1 - \frac{p}{2}\Bigr). \label{eq:logD-pp}
 \end{align}
-Write $x = d - p - 1 \in (0, 1]$ for $p \in [d-2, d-1)$.
-Using the series $\psi_1(z) = \sum_{n=0}^\infty (z+n)^{-2}$ and grouping even and odd indices $n = 2k$ and $n = 2k+1$,
-\begin{align*}
-\psi_1(x) - \frac{1}{2}\psi_1\Bigl(\frac{x+1}{2}\Bigr)
-&= \sum_{k=0}^\infty \biggl(\frac{1}{(x+2k)^2} + \frac{1}{(x+2k+1)^2} - \frac{2}{(x+2k+1)^2}\biggr) \\
-&= \sum_{k=0}^\infty \biggl(\frac{1}{(x+2k)^2} - \frac{1}{(x+2k+1)^2}\biggr).
-\end{align*}
-Every summand is strictly positive, so dropping $k \ge 1$ and noting that $x \mapsto x^{-2} - (x+1)^{-2}$ is strictly decreasing on $(0, 1]$ gives $\psi_1(x) - \frac{1}{2}\psi_1((x+1)/2) \ge 1 - \frac{1}{4} = \frac{3}{4}$.
-Meanwhile $d - p/2 - 1 = (d - 1 + x)/2 > 2$ for $d \ge 5$, so $\frac{1}{4}\psi_1(d - p/2 - 1) < \frac{1}{4}\psi_1(2) = \frac{1}{4}(\frac{\pi^2}{6} - 1) < 0.1625$.
-Hence $(\log D_d)''(p) > \frac{3}{4} - 0.1625 > 0.58$ on $[d-2, d-1)$.
-At the left endpoint $p = d - 2$, \eqref{eq:logD-prime} simplifies to
+Set $x := d - p - 1 \in (0, d + 1)$ for $p \in (-2, d-1)$, so that $(d-p)/2 = (x+1)/2$ and $d - 1 - p/2 = (x + d - 1)/2$.
+By Tonelli's theorem, for every $a > 0$,
 \[
-(\log D_d)'(d - 2) = \frac{1}{2}\Bigl(\psi\Bigl(\frac{d}{2}\Bigr) - \log\frac{d}{2} + \log 2\Bigr) > \frac{1}{2}\Bigl(\log 2 - \frac{2}{d}\Bigr) \ge \frac{1}{2}\Bigl(\log 2 - \frac{2}{5}\Bigr) > 0.146,
+\frac{1}{4}\psi_1\Bigl(\frac{a}{2}\Bigr) = \frac{1}{4}\sum_{n=0}^\infty \int_0^\infty t\, e^{-(a/2 + n)t}\,\dd t = \int_0^\infty \frac{u\, e^{-a u}}{1 - e^{-2u}}\,\dd u \qquad (u = t/2).
 \]
-where we used the elementary bound $\psi(z) > \log z - 1/z$ valid for all $z > 0$ (which follows from $\psi(z+1) - \psi(z) = 1/z$ and concavity of $\log$).
-Thus $(\log D_d)'(p) > 0$ on all of $[d-2, d-1)$.
-Since $D_d(d-2) < 1$ and $\lim_{p \to (d-1)^-} D_d(p) = +\infty$ (from the pole of $\Gamma(d-p-1)$), there is a unique root $p_d^* \in (d-2, d-1)$ of $D_d(p) = 1$.
-For $p \in [d-4, d-2]$, the integral bound $\Psi_{d,p}(2) \le \Psi_{d,p}(\infty)$ proved in Sections~\ref{sec:analytic-bessel} and \ref{sec:small-d} (or directly by checking $(\log D_d)''(p) > 0$ via $D_d(d-4) < 1$ and $D_d(d-2) < 1$) implies $D_d(p) < 1$ throughout $[d-4, p_d^*)$.
+Substituting this representation into \eqref{eq:logD-pp} yields the exact Laplace integral
+\begin{equation}\label{eq:h-pp-laplace}
+h''(p) = \int_0^\infty \frac{u\, e^{-x u}}{1 - e^{-2u}}\, K_d(u)\,\dd u, \qquad K_d(u) := 1 - e^{-u} - e^{-(d-1)u}.
+\end{equation}
+The integrand is absolutely integrable on $(0, \infty)$ for all $x > 0$ since $u/(1 - e^{-2u}) \to 1/2$ as $u \to 0^+$ and $|K_d(u)| \le 1$.
+For every $d \ge 3$, $K_d(0) = -1$, $\lim_{u\to\infty} K_d(u) = 1$, and $K_d'(u) = e^{-u} + (d-1)e^{-(d-1)u} > 0$ on $(0, \infty)$, so $K_d$ has a unique positive root $u_d > 0$, with $K_d < 0$ on $(0, u_d)$ and $K_d > 0$ on $(u_d, \infty)$.
+Hence $(u - u_d) K_d(u) > 0$ for every $u \in (0, \infty) \setminus \{u_d\}$.
+Multiplying \eqref{eq:h-pp-laplace} by $e^{x u_d}$ and differentiating with respect to $x$ (justified by dominated convergence on every compact subinterval $[x_0, x_1] \subset (0, \infty)$, as the integrand is dominated by $u(u + u_d) e^{x_1 u_d} e^{-x_0 u} / (1 - e^{-2u})$) gives
+\[
+\frac{\dd}{\dd x}\Bigl(e^{x u_d} h''(d - 1 - x)\Bigr) = -\int_0^\infty \frac{u\, e^{-x(u - u_d)}}{1 - e^{-2u}}\,(u - u_d) K_d(u)\,\dd u < 0.
+\]
+Therefore $p \mapsto e^{(d-1-p)u_d} h''(p)$ is strictly increasing on $(-2, d-1)$.
+In particular, $h''$ vanishes at most once on $(-2, d-1)$, changing sign at most once from negative to positive.
+
+Next we show $h'(0) < 0$ for every $d \ge 3$.
+Recall Binet's integral representation for the digamma function, valid for all $z > 0$:
+\[
+\psi(z) = \log z - \frac{1}{2z} - \int_0^\infty \biggl(\frac{1}{e^t - 1} - \frac{1}{t} + \frac{1}{2}\biggr) e^{-zt}\,\dd t.
+\]
+For every $t > 0$, $e^t - 1 > t$ gives $\frac{1}{e^t - 1} - \frac{1}{t} + \frac{1}{2} < \frac{1}{2}$, while $(t - 2)e^t + t + 2 = \sum_{n=3}^\infty \frac{n-2}{n!} t^n > 0$ gives $\frac{1}{e^t - 1} - \frac{1}{t} + \frac{1}{2} = \frac{(t-2)e^t + t + 2}{2t(e^t - 1)} > 0$.
+Integrating against $e^{-zt}$ immediately yields the two sided bound
+\begin{equation}\label{eq:digamma-twosided}
+\log z - \frac{1}{z} < \psi(z) < \log z - \frac{1}{2z} \qquad \forall z > 0.
+\end{equation}
+From \eqref{eq:logD-prime} at $p = 0$, we write $2 h'(0) = (\psi(d-1) - \log d) + (\psi(d/2) - \psi((d-1)/2))$.
+Applying the upper bound in \eqref{eq:digamma-twosided} at $z = d - 1$ together with $\log(1 - 1/d) = -\sum_{k=1}^\infty k^{-1} d^{-k} < -1/d - 1/(2d^2)$ gives
+\[
+\psi(d - 1) - \log d < \log\Bigl(1 - \frac{1}{d}\Bigr) - \frac{1}{2(d - 1)} < -\frac{1}{d} - \frac{1}{2d^2} - \frac{1}{2(d - 1)}.
+\]
+For the second term, the Gauss integral $\psi(b) - \psi(a) = \int_0^\infty \frac{e^{-at} - e^{-bt}}{1 - e^{-t}}\,\dd t$ with $u = t/2$ gives
+\begin{align*}
+\psi\Bigl(\frac{d}{2}\Bigr) - \psi\Bigl(\frac{d-1}{2}\Bigr)
+&= 2\int_0^\infty \frac{e^{-(d-1)u}}{1 + e^{-u}}\,\dd u = \int_0^\infty e^{-(d-1)u}\Bigl(1 + \tanh\frac{u}{2}\Bigr)\,\dd u \\
+&< \int_0^\infty e^{-(d-1)u}\Bigl(1 + \frac{u}{2}\Bigr)\,\dd u = \frac{1}{d - 1} + \frac{1}{2(d - 1)^2},
+\end{align*}
+using $\tanh v < v$ for $v > 0$ (since $\tanh 0 = 0$ and $(\tanh v)' = \operatorname{sech}^2 v < 1$).
+Summing both bounds yields, for every $d \ge 3$,
+\[
+2 h'(0) < -\frac{1}{d} - \frac{1}{2d^2} + \frac{1}{2(d - 1)} + \frac{1}{2(d - 1)^2} = -\frac{d^2(d - 3) + 1}{2 d^2 (d - 1)^2} < 0
+\]
+(the integer numerator inequality $2d - 1 < d(d-1)(d-2)$ is kernel checked in Lean as \texttt{h\_prime\_zero\_numer\_pos}).
+
+Now apply Rolle's theorem on $[-2, d-1)$.
+Because $h''$ has at most one zero on $(-2, d-1)$, $h'$ has at most two zeros on $(-2, d-1)$, and therefore $h$ has at most three zeros on $[-2, d-1)$.
+We already have $h(-2) = 0$ and $h(0) = 0$.
+Since $h'(0) < 0$ and $\lim_{p \to (d-1)^-} h(p) = +\infty$ (from the pole of $\Gamma((d-p-1)/2)$), the intermediate value theorem yields a third root $p_d^* \in (0, d-1)$.
+Thus $-2 < 0 < p_d^*$ are all the zeros of $h$ in $[-2, d-1)$.
+By sign continuity near $0$ (where $h'(0) < 0$) and near $(d-1)^-$, it follows that $h > 0$ on $(-2, 0)$, $h < 0$ on $(0, p_d^*)$, and $h > 0$ on $(p_d^*, d-1)$.
+Moreover $h'(p_d^*) > 0$ strictly: Rolle's theorem already produces two distinct zeros of $h'$ in $(-2, 0)$ and $(0, p_d^*)$, so $h'(p_d^*) = 0$ would give $h'$ three zeros in $(-2, d-1)$, contradicting the fact that $h''$ has at most one zero.
+
+Translating to $q = -p \in (-(d-1), 2)$:
+on $(-(d-1), q_d^*)$ we have $p > p_d^*$ and $h(p) > 0$, so $c_{d,2}(q) < c_{d,\infty}(q)$;
+on $(q_d^*, 0)$ we have $p \in (0, p_d^*)$ and $h(p) < 0$, so $c_{d,\infty}(q) < c_{d,2}(q)$;
+at $q = 0$, $\log(c_{d,\infty}(0)/c_{d,2}(0)) = h'(0) < 0$, so $c_{d,\infty}(0) < c_{d,2}(0)$;
+and on $(0, 2)$ we have $p = -q \in (-2, 0)$ and $h(p) > 0$, so $\log(c_{d,\infty}(q)/c_{d,2}(q)) = -h(p)/q < 0$, again giving $c_{d,\infty}(q) < c_{d,2}(q)$.
+Hence $q_d^* = -p_d^*$ is the unique solution of $c_{d,2}(q) = c_{d,\infty}(q)$ on all of $(-(d-1), 2)$.
+Finally, combining this sign partition with Part~(1): for $d = 3$, $h(1) = \log\sqrt{\pi/3} > 0$ forces $p_3^* \in (0, 1)$ (so $q_3^* \in (-1, 0)$ and $D_3(p) > 1$ on all of $[1, 2)$); for $d = 4$, $h(2) = 0$ forces $p_4^* = 2$; and for every $d \ge 5$, $h(d-2) < 0$ forces $p_d^* \in (d-2, d-1)$, so $D_d(p) < 1$ on all of $(0, p_d^*)$ and in particular throughout $[d-4, d-2]$.
 
 \emph{Part 3 (Exponential asymptotics).}
 Set $\varepsilon_d := d - 1 - p_d^* \in (0, 1)$.
@@ -271,22 +323,6 @@ R(d) = \frac{2^{d-1}}{d^{(d-1)/2}\,\pi} \cdot \sqrt{2\pi}\,\Bigl(\frac{d}{2}\Big
 In particular, $\varepsilon_d = O(R(d))$ is exponentially small in $d$, so $(d/4)^{\varepsilon_d/2} = 1 + O(\varepsilon_d \log d) = 1 + O(d^{-1})$ and the remaining Gamma ratio is $1 + O(\varepsilon_d \log d) = 1 + O(d^{-1})$, establishing \eqref{eq:pstar-asymp}.
 \end{proof}
 
-We also record the elementary monotonicity of $D_3(p)$ on $[1, 2)$.
-
-\begin{lemma}[Strict Monotonicity of $D_3$ on $[1, 2)$]\label{lem:D3-mono}
-For $d = 3$ and $p \in [1, 2)$, one has $D_3(p) = \frac{\sqrt{\pi}}{(2-p)\, 3^{p/2}\,\Gamma((3-p)/2)}$, and $D_3(p)$ is strictly increasing on $[1, 2)$ with $D_3(1) = \sqrt{\pi/3}$.
-\end{lemma}
-
-\begin{proof}
-For $d = 3$, $C_{3,2}(p) = 2^{1-p/2}/(2-p)$ and $C_{3,\infty}(p) = (3/2)^{p/2}\Gamma((3-p)/2)/(\sqrt{\pi}/2)$, giving the stated formula.
-Writing $x = 2 - p \in (0, 1]$, we have $(\log D_3)'(p) = \frac{1}{x} - \frac{1}{2}\log 3 + \frac{1}{2}\psi(\frac{x+1}{2})$.
-Since $\psi$ is strictly increasing on $(0, \infty)$ and $\frac{1}{2}\log 3 < 0.55$:
-on $(0, 1/2]$, $\frac{1}{x} \ge 2$ while $-\frac{1}{2}\psi((x+1)/2) \le -\frac{1}{2}\psi(1/2) = \frac{1}{2}(\gamma + 2\log 2) < 0.99$, so $(\log D_3)' > 2 - 0.55 - 0.99 > 0.46$;
-on $[1/2, 3/4]$, $\frac{1}{x} \ge \frac{4}{3} > 1.333$ while $-\frac{1}{2}\psi((x+1)/2) \le -\frac{1}{2}\psi(3/4) < 0.544$, so $(\log D_3)' > 1.333 - 0.55 - 0.544 > 0.23$;
-on $[3/4, 1]$, $\frac{1}{x} \ge 1$ while $-\frac{1}{2}\psi((x+1)/2) \le -\frac{1}{2}\psi(7/8) < 0.41$, so $(\log D_3)' > 1 - 0.55 - 0.41 > 0.04$.
-Hence $D_3$ is strictly increasing on $[1, 2)$.
-\end{proof}
-
 \section{Universal Large Weight Reductions Across All Dimensions}\label{sec:large-weights}
 
 We first recall the Kummer hypergeometric expansion of the two point spherical expectation (see \cite[Lemma~7]{CST}): for every $d \ge 2$, $0 < p < d-1$, and $t \in [0, 1)$,
@@ -297,7 +333,7 @@ where $(x)_k = x(x+1)\cdots(x+k-1)$ is the rising factorial and the series conve
 
 \subsection{Three Line Universal Pointwise Domination on \texorpdfstring{$[d-2, d-1)$}{[d-2, d-1)}}
 
-Our first structural observation completely eliminates induction across the entire phase transition strip $p \in [d-2, d-1)$ in every dimension $d \ge 2$ (covering both $d = 3$ on $(1, 2)$ and all $d \ge 5$ on $[d-2, d-1)$).
+Our first structural observation generalizes the pointwise comparison mechanism used in \cite{CST} for $d = 4$, $p \in [2, 3)$ to arbitrary dimension $d \ge 2$ via a three line hypergeometric positivity argument, completely eliminating induction across the entire phase transition strip $p \in [d-2, d-1)$ (covering both $d = 3$ on $(1, 2)$ and all $d \ge 5$ on $[d-2, d-1)$).
 
 \begin{theorem}[Universal Pointwise Hypergeometric Domination]\label{thm:pointwise}
 Let $d \ge 2$, $p \in [d-2, d-1)$, and let $\xi_1, \dots, \xi_n$ be independent and uniform on $S^{d-1}$.
@@ -314,7 +350,7 @@ with strict inequality whenever $a_1 > 2^{-1/2}$, or whenever $a_1 = 2^{-1/2}$, 
 
 \begin{proof}
 Set $r = |x|$. By rotational invariance, $\E_{\xi_1}|a_1 \xi_1 + x|^{-p} = \E|a_1 \xi_1 + r e_1|^{-p}$.
-Since $p \ge d - 2$, every factor $(p - d + 2)/2 + j$ ($j \ge 0$) in \eqref{eq:kummer} is nonnegative (formalized in Lean as \texttt{hypergeom\_coeff\_nonneg\_ge\_dm2}), so $t \mapsto \E|e_1 + \sqrt{t}\,\xi_1|^{-p}$ is nondecreasing on $[0, 1]$ (strictly increasing when $p > d - 2$).
+Since $p \ge d - 2$, every factor $(p - d + 2)/2 + j$ ($j \ge 0$) in \eqref{eq:kummer} is nonnegative (integer numerator core formalized in Lean as \texttt{hypergeom\_coeff\_nonneg\_ge\_dm2}), so $t \mapsto \E|e_1 + \sqrt{t}\,\xi_1|^{-p}$ is nondecreasing on $[0, 1]$ (strictly increasing when $p > d - 2$).
 If $r \le a_1$, setting $t = (r/a_1)^2 \in [0, 1]$ yields
 \[
 \E|a_1 \xi_1 + r e_1|^{-p} = a_1^{-p}\E|e_1 + \sqrt{t}\,\xi_1|^{-p} \le a_1^{-p}\E|e_1 + \xi_1|^{-p} = (2a_1^2)^{-p/2} C_{d,2}(p).
@@ -347,7 +383,7 @@ Because $\phi_p$ is strictly convex on $[0, \infty)$, $\Phi_p(x) \le \phi_p(x)$ 
 \begin{equation}\label{eq:ext-conc}
 \frac{\Phi_p(a_-) + \Phi_p(a_+)}{2} \le \Phi_p\Bigl(\frac{a_- + a_+}{2}\Bigr)
 \end{equation}
-(see \cite[Lemma~20]{CKT}; formalized abstractly in Lean as \texttt{extended\_concavity\_symmetric}).
+(see \cite[Lemma~20]{CKT}; abstract discrete symmetric convexity reduction formalized in Lean as \texttt{extended\_concavity\_symmetric}).
 
 \begin{lemma}[Dimension Free Rotational Invariance Induction Step]\label{lem:rot-ind}
 Fix $d \ge 4$ and $p \in (0, d-1)$. Suppose that:
@@ -393,7 +429,7 @@ For every integer $d \ge 6$, every $p \in [d-4, d-2]$, and every $t \in [0, 1]$,
 \end{theorem}
 
 \begin{proof}
-When $p \in (d-4, d-2)$, the first factor $(p - d + 2)/2$ in \eqref{eq:kummer} is strictly negative while $(p - d + 2)/2 + j \ge (p - d + 4)/2 > 0$ for every $j \ge 1$ (formalized in Lean via the theorem \texttt{hypergeom\_coeff\_neg\_in\_d4\_d2}).
+When $p \in (d-4, d-2)$, the first factor $(p - d + 2)/2$ in \eqref{eq:kummer} is strictly negative while $(p - d + 2)/2 + j \ge (p - d + 4)/2 > 0$ for every $j \ge 1$ (integer sign core formalized in Lean as \texttt{hypergeom\_coeff\_neg\_in\_d4\_d2}).
 Hence every $k \ge 1$ coefficient in \eqref{eq:kummer} is strictly negative (and nonpositive at the endpoints $p = d-4, d-2$), so dropping $k \ge 2$ gives the first inequality of \eqref{eq:np-base-all}.
 Since $t \mapsto \Phi_p(t) = 2^{1-p/2} - (3 - t)^{-p/2}$ is strictly concave on $[0, 1]$ ($\Phi_p''(t) = -\frac{p}{2}(\frac{p}{2}+1)(3-t)^{-p/2-2} < 0$) and the middle term in \eqref{eq:np-base-all} is affine in $t$, the second inequality holds on all of $[0, 1]$ if and only if it holds at the two endpoints $t = 0$ and $t = 1$.
 
@@ -411,22 +447,22 @@ At $p = d - 4$,
 \[
 e^{f_0(d, d-4)} = \frac{d^{(d-4)/2}}{2^{d-5}\,\Gamma(d/2)}\Bigl(1 - \frac{1}{2}\Bigl(\frac{2}{3}\Bigr)^{(d-4)/2}\Bigr) =: b_d \cdot \Bigl(1 - \frac{1}{2}\Bigl(\frac{2}{3}\Bigr)^{(d-4)/2}\Bigr).
 \]
-At $d = 6$, $e^{f_0(6, 2)} = \frac{3}{2}\cdot \frac{2}{3} = 1$ exactly; at $d = 7, 8, 9, 10, 11$, Arb certifies $e^{f_0(d, d-4)} > 1$ (with exact rational value $28/27 > 1$ at $d = 8$, and minimum slack $0.0140$ at $d = 7$).
+At $d = 6$, $e^{f_0(6, 2)} = \frac{3}{2}\cdot \frac{2}{3} = 1$ exactly; at $d = 7, 8, 9, 10, 11$, 256 bit Arb point evaluations of \eqref{eq:Cdinf} certify $e^{f_0(d, d-4)} - 1 \ge 0.01401$ ($d = 7$), $28/27 - 1 > 0.03703$ ($d = 8$, exact rational), $0.06878$ ($d = 9$), $0.10918$ ($d = 10$), and $0.15836$ ($d = 11$).
 For every $d \ge 10$, the factor $1 - \frac{1}{2}(2/3)^{(d-4)/2}$ is strictly increasing in $d$, while
 \[
 \frac{b_{d+2}}{b_d} = \frac{(d+2)^{(d-2)/2}}{2 d \cdot d^{(d-4)/2}} = \frac{1}{2}\Bigl(1 + \frac{2}{d}\Bigr)^{(d-2)/2} > 1,
 \]
-since $(1 + 2/d)^{d-2} > 4$ for every $d \ge 10$ (proved constructively in Lean as \texttt{np\_step\_all\_d\_ge\_10}).
+since $(1 + 2/d)^{d-2} > 4$ for every $d \ge 10$ (integer core formalized in Lean as \texttt{np\_step\_all\_d\_ge\_10}).
 By induction from $d = 10, 11$, we conclude $e^{f_0(d, d-4)} > 1$ for all $d \ge 7$ and $\ge 1$ for $d = 6$.
 
 \emph{Endpoint $t = 1$.}
 We must show $C_{d,\infty}(p)\, 2^{-p/2} \ge 1 - \frac{p(d-2-p)}{2d}$ for all $d \ge 6$ and $p \in [d-4, d-2]$.
-For $d \in \{6, 7, \dots, 21\}$, Arb interval partitioning of $[d-4, d-2]$ into $32$ subintervals per dimension certifies $C_{d,\infty}(p)\, 2^{-p/2} - (1 - \frac{p(d-2-p)}{2d}) \ge 0.02598 > 0$ uniformly.
-For $d \ge 22$, since $d/4 > 1$ and $\min_{u \in [1, 2]} \Gamma(u) > 7/8$ (certified on 64 Arb subintervals of $[1, 2]$),
+For each $d \in \{6, 7, \dots, 21\}$, we partition $[d-4, d-2]$ uniformly into $N_p = 32$ rational Arb intervals $P_k = [d-4 + 2k/32,\, d-4 + 2(k+1)/32]$ ($512$ boxes total) and evaluate $C_{d,\infty}(P_k)\, 2^{-P_k/2} - (1 - P_k(d - 2 - P_k)/(2d))$ directly in 256 bit FLINT/Arb interval arithmetic (using built in certified outward rounded ball evaluations \texttt{arb.gamma} and Arb powers), certifying a uniform positive lower bound $\ge 0.02598 > 0$.
+For $d \ge 22$, since $d/4 > 1$ and $\min_{u \in [1, 2]} \Gamma(u) > 7/8$ (certified by direct \texttt{arb.gamma} evaluation on $N_\Gamma = 64$ uniform rational intervals $[1 + k/64, 1 + (k+1)/64]$ covering $[1, 2]$),
 \[
 C_{d,\infty}(p)\, 2^{-p/2} = \frac{(d/4)^{p/2}\,\Gamma\bigl((d-p)/2\bigr)}{\Gamma(d/2)} \ge \frac{7}{8}\frac{(d/4)^{(d-4)/2}}{\Gamma(d/2)} =: \frac{7}{8}\, u_d.
 \]
-The two step ratio is $u_{d+2}/u_d = \frac{1}{2}(1 + 2/d)^{(d-2)/2} > 1$ for all $d \ge 10$, and Arb certifies $\frac{7}{8} u_{22} > 1.110 > 1$ and $\frac{7}{8} u_{23} > 1.211 > 1$.
+The two step ratio is $u_{d+2}/u_d = \frac{1}{2}(1 + 2/d)^{(d-2)/2} > 1$ for all $d \ge 10$, and 256 bit Arb point evaluations certify $\frac{7}{8} u_{22} > 1.1104 > 1$ and $\frac{7}{8} u_{23} > 1.2115 > 1$.
 Hence $C_{d,\infty}(p)\, 2^{-p/2} > 1 \ge 1 - \frac{p(d-2-p)}{2d}$ for every $d \ge 22$.
 \end{proof}
 
@@ -434,9 +470,9 @@ In dimension $d = 5$, $e^{f_0(5, 1)} = C_{5,\infty}(1)(\sqrt{2} - 3^{-1/2}) \app
 The next proposition closes $d = 5$ completely on $[1, 3]$ by splitting at $p = 6/5$.
 
 \begin{proposition}[{Large Weight Reduction for $d = 5$ on $[1, 3]$}]\label{prop:d5-large}
-Let $d = 5$.
+Let $d = 5$, and for any unit weight vector $a = (a_1, \dots, a_n) \in S^{n-1}$ with $a_k \ge 0$, reorder so that $a_1 = \max_{1 \le k \le n} a_k$.
 \begin{enumerate}
-\item For every $p \in [1, 6/5]$, if $\max_{1 \le k \le n} a_k > \sqrt{5/7}$, then $\E|\sum_{k=1}^n a_k \xi_k|^{-p} \le a_1^{-p} < (7/5)^{p/2} < C_{5,\infty}(p)$.
+\item For every $p \in [1, 6/5]$, if $a_1 > \sqrt{5/7}$, then $\E|\sum_{k=1}^n a_k \xi_k|^{-p} \le a_1^{-p} < (7/5)^{p/2} < C_{5,\infty}(p)$.
 \item For every $p \in [6/5, 3]$ and every $t \in [0, 1]$,
 \[
 \E|\xi_1 + \sqrt{t}\,\xi_2|^{-p} \le 1 - \frac{p(3-p)}{10}\, t - \frac{p(p+2)(3-p)(p-1)}{280}\, t^2 < C_{5,\infty}(p)\,\Phi_p(t).
@@ -447,7 +483,7 @@ Consequently, hypothesis (ii) of Lemma~\ref{lem:rot-ind} holds for all $p \in [6
 
 \begin{proof}
 For (1), since $p \le 3 = d - 2$, the function $x \mapsto |x|^{-p}$ is superharmonic on $\R^5$, so $\E_{\xi_1}|a_1 \xi_1 + v|^{-p} \le a_1^{-p}$ for every $v \in \R^5$ (see \cite[Corollary~10]{CST}).
-Partitioning $[1, 6/5]$ into $20$ Arb subintervals certifies $C_{5,\infty}(p) - (7/5)^{p/2} \ge 0.00170 > 0$.
+Partitioning $[1, 6/5]$ uniformly into $N_p = 20$ rational Arb intervals $[1 + k/100, 1 + (k+1)/100]$ and evaluating $C_{5,\infty}(P_k) - (7/5)^{P_k/2}$ via 256 bit \texttt{arb.gamma} and Arb powers certifies a uniform positive lower bound $\ge 0.001699 > 0$.
 
 For (2), every term $k \ge 1$ in \eqref{eq:kummer} for $d = 5$, $p \in [6/5, 3]$ is nonpositive, so truncating after $k = 2$ gives the first inequality with $Q_5(p, t) := 1 - \frac{p(3-p)}{10}t - \frac{p(p+2)(3-p)(p-1)}{280}t^2$.
 Let $h_p(t) := C_{5,\infty}(p)\Phi_p(t) - Q_5(p, t)$.
@@ -456,7 +492,7 @@ Its second derivative
 h_p''(t) = -C_{5,\infty}(p)\frac{p(p+2)}{4}(3 - t)^{-p/2 - 2} + \frac{p(p+2)(3-p)(p-1)}{140}
 \]
 is strictly decreasing in $t \in [0, 1]$, so $h_p''(t) \le h_p''(0)$.
-Partitioning $[6/5, 3]$ into $360$ Arb subintervals certifies simultaneously that $-h_p''(0) \ge 0.05874 > 0$ (hence $h_p$ is strictly concave on $[0, 1]$), $h_p(0) \ge 0.00199 > 0$, and $h_p(1) \ge 0.04529 > 0$.
+Partitioning $[6/5, 3]$ uniformly into $N_p = 360$ rational Arb intervals $[6/5 + 9k/1800, 6/5 + 9(k+1)/1800]$ (width $1/200$) and evaluating $-h_{P_k}''(0)$, $h_{P_k}(0)$, and $h_{P_k}(1)$ directly in 256 bit Arb ball arithmetic certifies simultaneously that $-h_p''(0) \ge 0.05874 > 0$ (hence $h_p$ is strictly concave on $[0, 1]$), $h_p(0) \ge 0.00199 > 0$, and $h_p(1) \ge 0.04529 > 0$.
 Therefore $h_p(t) > 0$ on all of $[0, 1]$.
 \end{proof}
 
@@ -477,7 +513,7 @@ By the Hadamard product $\jj_\nu(t) = \prod_{k=1}^\infty (1 - t^2/j_{\nu,k}^2)$ 
 \log \jj_\nu(t) = -\sum_{m=1}^\infty \frac{\sigma_{2m}(\nu)}{m}\, t^{2m} \le -\sigma_2(\nu)\, t^2 - \frac{1}{2}\sigma_4(\nu)\, t^4,
 \]
 where $\sigma_{2m}(\nu) = \sum_{k=1}^\infty j_{\nu,k}^{-2m} > 0$ are the Rayleigh sums.
-Comparing coefficients in $\jj_\nu(t) = 1 - \frac{t^2}{2d} + \frac{t^4}{8d(d+2)} - \cdots$ via Newton's identities gives $\sigma_2(\nu) = \frac{1}{2d}$ and $\sigma_4(\nu) = \sigma_2(\nu)^2 - \frac{1}{4d(d+2)} = \frac{1}{4d^2} - \frac{1}{4d(d+2)} = \frac{1}{2d^2(d+2)}$ (formalized in Lean as \texttt{rayleigh\_sigma4\_int}).
+Comparing coefficients in $\jj_\nu(t) = 1 - \frac{t^2}{2d} + \frac{t^4}{8d(d+2)} - \cdots$ via Newton's identities gives $\sigma_2(\nu) = \frac{1}{2d}$ and $\sigma_4(\nu) = \sigma_2(\nu)^2 - \frac{1}{4d(d+2)} = \frac{1}{4d^2} - \frac{1}{4d(d+2)} = \frac{1}{2d^2(d+2)}$ (cleared denominator integer identity formalized in Lean as \texttt{rayleigh\_sigma4\_int}).
 Continuity at $t = j_{\nu,1}$ completes the proof.
 \end{proof}
 
@@ -498,7 +534,7 @@ and $M(d, p, s) := \exp\bigl(-r\, g(y(d, p, s))\bigr) \in (0, 1)$. Then:
 
 \begin{proof}
 Applying Lemma~\ref{lem:rayleigh} and substituting $u = s t^2/(2d)$ (with $\alpha := \frac{1}{s(d+2)}$ and $\Psi_{d,p}(\infty) = \frac{1}{2}(2d)^{p/2}\Gamma(r)$), the left hand side of \eqref{eq:main-bound} is bounded above by $\Gamma(r)^{-1}\int_0^\infty e^{-u - \alpha u^2} u^{r-1}\,\dd u$.
-For any $u_0 > 0$, the elementary inequality $u^2 \ge 2u_0 u - u_0^2$ (Lean: \texttt{quad\_shift\_int}) implies
+For any $u_0 > 0$, the elementary inequality $u^2 \ge 2u_0 u - u_0^2$ (integer analogue formalized in Lean as \texttt{quad\_shift\_int}) implies
 \[
 \frac{1}{\Gamma(r)}\int_0^\infty e^{-u - \alpha u^2} u^{r-1}\,\dd u \le \frac{e^{\alpha u_0^2}}{\Gamma(r)}\int_0^\infty e^{-(1 + 2\alpha u_0)u} u^{r-1}\,\dd u = \frac{e^{\alpha u_0^2}}{(1 + 2\alpha u_0)^r}.
 \]
@@ -632,8 +668,8 @@ For $\widetilde{T}(d, p, s)$, maximizing $s^{p/2}\exp(s(A_{\mathrm{lin}} - B_{\m
 \[
 \beta(d) := \frac{(d - 2)^2}{8 d (B_{\mathrm{lin}} d - A_{\mathrm{lin}})}.
 \]
-The derivative $\beta'(d)$ has numerator proportional to $(d - 2)\bigl((4 B_{\mathrm{lin}} - A_{\mathrm{lin}}) d - 2 A_{\mathrm{lin}}\bigr) < 0$ for all $d \ge 2$ because $4 B_{\mathrm{lin}} = \frac{2316}{4000} < \frac{5680}{4000} = A_{\mathrm{lin}}$ (Lean: \texttt{all\_d50\_peak\_base\_monotone\_numer}).
-At $d = 50$, $\beta(50) = \frac{48^2}{400(50 B_{\mathrm{lin}} - A_{\mathrm{lin}})} = \frac{2304}{2327} < 0.9902 < 1$ (Lean: \texttt{all\_d50\_peak\_base\_lt\_one}).
+The derivative $\beta'(d)$ has numerator proportional to $(d - 2)\bigl((4 B_{\mathrm{lin}} - A_{\mathrm{lin}}) d - 2 A_{\mathrm{lin}}\bigr) < 0$ for all $d \ge 2$ since $4 B_{\mathrm{lin}} = \frac{2316}{4000} < \frac{5680}{4000} = A_{\mathrm{lin}}$; the Lean theorems \texttt{all\_d50\_peak\_base\_deriv\_neg} and \texttt{all\_d50\_peak\_base\_monotone\_numer} check these integer cores.
+At $d = 50$, $\beta(50) = \frac{48^2}{400(50 B_{\mathrm{lin}} - A_{\mathrm{lin}})} = \frac{2304}{2327} < 0.9902 < 1$ (exact rational check in Lean: \texttt{all\_d50\_peak\_base\_lt\_one}).
 Hence $\beta(d)^{p/2} \le \beta(50)^{23}$ for all $d \ge 50$ and $p \ge d - 4$, and Arb certifies $M(50, 46, 6) + \frac{2}{(3/10)\sqrt{4\pi}\cdot 7}\beta(50)^{23} \le 0.4386 < 1$.
 
 \emph{Proof of (C) ($s \ge 6$).}
@@ -644,7 +680,13 @@ Meanwhile, using $L(\nu) < A_{\mathrm{lin}} - B_{\mathrm{lin}} d$, the derivativ
 \]
 Since $B_{\mathrm{lin}} > 1/12$ (Lean: \texttt{all\_d50\_dlog6\_slope\_pos}), the right hand side is strictly decreasing in $d$ and equals $-1.5675 < 0$ at $d = 50$.
 Hence $s\widetilde{T}(d, p, s)$ is strictly decreasing for all $s \ge 6$, so $M + \widetilde{T} < 1$ on $[6, \infty)$ follows from $\widetilde{T}(d, p, 6) < 1 - M(d, p, 6)$.
-As in (A), $\log \widetilde{T}(d, p, 6)$ has negative linear slope in $d$ ($\frac{1}{2}\log(\frac{6e}{4}\frac{576}{575}) - 6 B_{\mathrm{lin}} < 0$), and Arb certifies $\widetilde{T}(50, 49, 6)/(1 - M(50, 46, 6)) \le 0.0339 < 1$.
+To maximize both sides uniformly over $d \ge 50$ and $p \in [d-4, d-1]$, note first that $M(d, p, 6) = \exp(-(p/2)g(y(d,p,6)))$ decreases as $p$ and $p/(d+2)$ increase; since $p \ge d - 4 \ge 46$ and $p/(d+2) \ge 46/52 = 23/26$, we have $M(d, p, 6) \le M(50, 46, 6)$.
+Second, in \eqref{eq:T-simple} at $s = 6$: $3(d-1) - p \ge 2(d-1)$, so $\frac{1}{2}\log\frac{p}{4\pi} - \log(3(d-1)-p) \le -\log(2\sqrt{4\pi}) - \frac{1}{2}\log(d-1)$ using $p \le d-1$; and $\frac{\nu^2}{dp} \le \frac{576}{4\cdot 575}$, so setting $C_{p,6} := \log(\frac{6e}{4}\cdot\frac{576}{575}) > 0$ gives $\frac{p}{2}\log(\frac{6e\nu^2}{dp}) \le \frac{d-1}{2} C_{p,6}$ again using $p \le d-1$.
+Therefore, uniformly for every $d \ge 50$ and every $p \in [d-4, d-1]$,
+\[
+\log \widetilde{T}(d, p, 6) \le \log\frac{2}{2\sqrt{4\pi}} - \frac{1}{2}\log(d-1) + \frac{d-1}{2} C_{p,6} + 6(A_{\mathrm{lin}} - B_{\mathrm{lin}} d) =: \log U_6(d).
+\]
+Because the linear slope in $d$ is $\frac{1}{2} C_{p,6} - 6 B_{\mathrm{lin}} < -0.165 < 0$, $U_6(d)$ is strictly decreasing for all $d \ge 50$, and 256 bit Arb evaluation certifies $U_6(50) / (1 - M(50, 46, 6)) \le 0.0339 < 1$.
 \end{proof}
 
 For the 40 intermediate dimensions $10 \le d \le 49$, the exact closed form bound \eqref{eq:psi-master-bound} closes every dimension with zero quadrature.
@@ -654,11 +696,21 @@ For every integer $d \in \{10, \dots, 49\}$, every $p \in [d-4, d-1)$, and every
 \end{proposition}
 
 \begin{proof}
-Using the exact Sturm threshold $t_0(d)$ and exact $\rho(d)$ in \eqref{eq:psi-master-bound}, the zero float Arb verifier (\texttt{verify/verify\_zero\_float.py}, Block~5) partitions $p \in [d-4, d-1]$ into $240$ subintervals for $d = 10$, $60$ subintervals for $11 \le d \le 15$, and $24$ subintervals for $16 \le d \le 49$ ($1{,}356$ $p$ intervals total), and partitions $s \in [13/5, 6]$ into $60$ subintervals for $d \le 15$ and $24$ subintervals for $d \ge 16$.
-Across every single interval, it certifies:
-(i) $\vartheta(p, 13/5) - (M + T)(d, p, 13/5) \ge 0.009225 > 0$, closing $[2, 13/5]$ by Lemma~\ref{lem:holder-interp}(1);
-(ii) $1 - (M(d, p, s_{\mathrm{hi}}) + T(d, p, s)) \ge 0.1091 > 0$ on every subinterval $[s_{\mathrm{lo}}, s_{\mathrm{hi}}] \subset [13/5, 6]$;
-(iii) $\frac{(d-1)/2 + 1}{6} + \log\rho(d) \le -1.487 < 0$ and $(1 - M(d, p, 6)) - T(d, p, 6) \ge 0.1091 > 0$, closing $[6, \infty)$ by Lemma~\ref{lem:quad-shift}(2).
+For each $d \in \{10, \dots, 49\}$, we first compute 256 bit FLINT/Arb point enclosures of $t_0(d) = t_1 + \frac{31}{20}t_1^{1/3}$ and $\rho(d) = C_{\mathrm{Sonin}}(d, t_0(d)) t_0(d)^{-(d-1)/2}$ via built in certified \texttt{arb.gamma}, \texttt{arb.sqrt}, and \texttt{arb.pi}.
+We partition $p \in [d-4, d-1]$ uniformly into $N_p$ rational Arb intervals $P_k = [d-4 + 3k/N_p,\, d-4 + 3(k+1)/N_p]$ with $N_p = 240$ ($d = 10$), $N_p = 60$ ($11 \le d \le 15$), and $N_p = 24$ ($16 \le d \le 49$) ($1{,}356$ $p$ intervals total), and partition $s \in [13/5, 6]$ uniformly into $N_s$ rational Arb intervals $S_j = [s_{\mathrm{lo}}, s_{\mathrm{hi}}]$ with $N_s = 60$ ($10 \le d \le 15$) and $N_s = 24$ ($16 \le d \le 49$) ($44{,}736$ $(p, s)$ boxes total).
+On each box $P_k \times S_j$:
+\begin{itemize}
+\item Because $s \mapsto M(d, p, s)$ is strictly increasing (Lemma~\ref{lem:quad-shift}(2)), we enclose $\sup_{s \in S_j} M(d, p, s)$ by direct 256 bit Arb interval evaluation of $M(d, P_k, s_{\mathrm{hi}})$ at the right endpoint $s_{\mathrm{hi}}$ (using \texttt{arb.sqrt}, \texttt{arb.log}, and \texttt{arb.exp}).
+\item To prevent interval cancellation in \eqref{eq:psi-master-bound}, we enclose $T(d, p, s)$ directly in 256 bit Arb ball arithmetic via the grouped form
+\[
+T(d, P_k, S_j) = \frac{2\,\rho(d)^{S_j}\,\bigl(S_j\, t_0(d)^2 / (2d)\bigr)^{P_k/2}}{\bigl(S_j(d-1)/2 - P_k\bigr)\,\Gamma(P_k/2)},
+\]
+using certified \texttt{arb.gamma} and Arb power arithmetic after asserting $S_j(d-1)/2 - P_k > 0$.
+\end{itemize}
+Running \texttt{verify/verify\_zero\_float.py} (Block~5) certifies across every box:
+(i) $\vartheta(P_k, 13/5) - (M + T)(d, P_k, 13/5) \ge 0.009225 > 0$, closing $[2, 13/5]$ by Lemma~\ref{lem:holder-interp}(1);
+(ii) $1 - (M(d, P_k, s_{\mathrm{hi}}) + T(d, P_k, S_j)) \ge 0.109118 > 0$ on every box $P_k \times S_j \subset [d-4, d-1] \times [13/5, 6]$;
+(iii) $\frac{(d-1)/2 + 1}{6} + \log\rho(d) \le -1.4872 < 0$ and $(1 - M(d, P_k, 6)) - T(d, P_k, 6) \ge 0.109126 > 0$, closing $[6, \infty)$ by Lemma~\ref{lem:quad-shift}(2).
 \end{proof}
 
 \section{Rigorous Certification of the Six Small Dimensions}\label{sec:small-d}
@@ -673,20 +725,52 @@ For $d = 3$ and $p \in [1, 2)$, we multiply both sides by $(2 - p)$ to obtain th
 (2 - p)\,\Psi_{3,p}(2) = \frac{2^{p/2 - 1}\sqrt{\pi}\,\Gamma(p/2)}{\Gamma\bigl((3 - p)/2\bigr)}, \qquad p \in [1, 2].
 \]
 
-To avoid Bessel ball inflation at large arguments during interval quadrature, we use an exact pointwise plus Lipschitz enclosure on a two zone grid of $[\delta, t_{\mathrm{cut}}]$ ($\delta = 1/100$):
+To avoid Bessel ball inflation at large arguments during interval quadrature, we precompute for each fixed $(d, s)$ a rigorous upper weight $w_j$ on every subinterval $[t_{j-1}, t_j]$ of a two zone uniform grid of $[\delta, t_{\mathrm{cut}}]$ (with $\delta = 1/100$, $N_{\mathrm{fine}}$ uniform subintervals on $[\delta, t_{\mathrm{mid}}]$, and $N_{\mathrm{coarse}}$ uniform subintervals on $[t_{\mathrm{mid}}, t_{\mathrm{cut}}]$):
 \begin{itemize}
 \item On $[0, \delta]$, $|\jj_\nu(t)| \le 1$ gives $\int_0^\delta |\jj_\nu(t)|^s t^{p-1}\,\dd t \le \delta^p / p$.
 \item On $[\delta, t_{\mathrm{mono}}]$ (with $t_{\mathrm{mono}} = 3 < \pi = j_{1/2,1}$ for $d = 3$ and $t_{\mathrm{mono}} = 4 < 4.493 < j_{\nu,1}$ for $d \ge 5$), the identity $\jj_\nu'(t) = -\frac{t}{d}\,\jj_{\nu+1}(t)$ and interlacing $j_{\nu,1} < j_{\nu+1,1}$ imply that $\jj_\nu$ is positive and strictly decreasing on $(0, t_{\mathrm{mono}}]$.
-Hence on every subinterval $[t_a, t_b] \subset [\delta, t_{\mathrm{mono}}]$, $\sup_{t \in [t_a, t_b]} |\jj_\nu(t)| = \jj_\nu(t_a)$ exactly.
-\item On $[t_{\mathrm{mono}}, t_{\mathrm{cut}}]$, on each subinterval $[t_a, t_b]$ with midpoint $t_m = (t_a + t_b)/2$ and half width $r = (t_b - t_a)/2$, the mean value theorem and $|\jj_\nu'(\tau)| = \frac{\tau}{d}|\jj_{\nu+1}(\tau)|$ give
+Hence on every subinterval $[t_{j-1}, t_j] \subset [\delta, t_{\mathrm{mono}}]$, $\sup_{t \in [t_{j-1}, t_j]} |\jj_\nu(t)| = \jj_\nu(t_{j-1})$ exactly, evaluated as a 256 bit Arb point value via \texttt{arb.sin} ($d = 3$) or \texttt{arb.bessel\_j} ($d \ge 5$).
+\item On $[t_{\mathrm{mono}}, t_{\mathrm{cut}}]$, on each subinterval $[t_{j-1}, t_j]$ with midpoint $t_m = (t_{j-1} + t_j)/2$ and half width $r = (t_j - t_{j-1})/2$, the mean value theorem and $|\jj_\nu'(\tau)| = \frac{\tau}{d}|\jj_{\nu+1}(\tau)|$ give
 \begin{align*}
-\sup_{t \in [t_a, t_b]} |\jj_\nu(t)| \le \min\biggl\{1,\; &C_{\mathrm{Sonin}}(d, t_a)\, t_a^{-(d-1)/2}, \\
-&|\jj_\nu(t_m)| + r\,\frac{t_b}{d}\min\bigl(1,\, C_{\mathrm{Sonin}}(d+2, t_a)\, t_a^{-(d+1)/2}\bigr)\biggr\},
+\sup_{t \in [t_{j-1}, t_j]} |\jj_\nu(t)| \le \min\biggl\{1,\; &C_{\mathrm{Sonin}}(d, t_{j-1})\, t_{j-1}^{-(d-1)/2}, \\
+&|\jj_\nu(t_m)| + r\,\frac{t_j}{d}\min\bigl(1,\, C_{\mathrm{Sonin}}(d+2, t_{j-1})\, t_{j-1}^{-(d+1)/2}\bigr)\biggr\},
 \end{align*}
-where $\jj_\nu(t_m)$ is evaluated at a single rational point (eliminating interval blowup).
-Since $p \ge 1$, $t^{p-1} \le t_b^{p-1}$ on $[t_a, t_b]$.
-\item On $[t_{\mathrm{cut}}, \infty)$, Sonin's envelope \eqref{eq:sonin} gives $\int_{t_{\mathrm{cut}}}^\infty |\jj_\nu(t)|^s t^{p-1}\,\dd t \le \frac{C_{\mathrm{Sonin}}(d, t_{\mathrm{cut}})^s\, t_{\mathrm{cut}}^{p - s(d-1)/2}}{s(d-1)/2 - p}$.
+where $\jj_\nu(t_m)$ is evaluated at a single rational node (avoiding interval blowup in \texttt{arb.bessel\_j}) and the Sonin caps activate whenever $t_{j-1}^2 > t_1(d)^2 + 1/4$ (resp.\ $t_1(d+2)^2 + 1/4$).
+Setting $w_j := (\mathrm{ub}_j)^s (t_j - t_{j-1})$ (outward upper rounded via \texttt{.upper()}), we obtain weights independent of $p$.
+\item On $[t_{\mathrm{cut}}, \infty)$, Sonin's envelope \eqref{eq:sonin} gives $\int_{t_{\mathrm{cut}}}^\infty |\jj_\nu(t)|^s t^{p-1}\,\dd t \le \frac{\rho_{\mathrm{cut}}(d)^s\, t_{\mathrm{cut}}^{p}}{s(d-1)/2 - p}$, where $\rho_{\mathrm{cut}}(d) := C_{\mathrm{Sonin}}(d, t_{\mathrm{cut}})\, t_{\mathrm{cut}}^{-(d-1)/2}$.
 \end{itemize}
+Because $p \ge 1$ on every target strip, $t^{p-1} \le t_j^{p-1}$ on $[t_{j-1}, t_j]$, so on every rational $p$ box $P = [p_a, p_b]$ we enclose $\Psi_{d,p}(s)$ rigorously by direct 256 bit Arb interval arithmetic:
+\begin{equation}\label{eq:quad-enclosure}
+\sup_{p \in P} \Psi_{d,p}(s) \le \mathrm{upper}\biggl(s^{P/2}\biggl(\frac{\delta^P}{P} + \sum_{j=1}^{N_{\mathrm{fine}} + N_{\mathrm{coarse}}} \mathrm{upper}\bigl(w_j\, t_j^{P-1}\bigr) + \mathrm{upper}\biggl(\frac{\rho_{\mathrm{cut}}(d)^s\, t_{\mathrm{cut}}^P}{s(d-1)/2 - P}\biggr)\biggr)\biggr).
+\end{equation}
+All target quantities on $P$ ($\Psi_{d,P}(\infty)$, $\vartheta(P, s_0)$, $\mu(P, s_1, s_2)$, and $(2 - P)\Psi_{3,P}(2)$) are enclosed simultaneously by direct 256 bit Arb interval evaluation using \texttt{arb.gamma}, \texttt{arb.log}, \texttt{arb.exp}, and Arb powers.
+Every cutoff $t_{\mathrm{cut}}$, split point $(t_{\mathrm{mono}}, t_{\mathrm{mid}})$, and grid count $(N_{\mathrm{fine}}, N_{\mathrm{coarse}}, N_p, N_s)$ used across Theorem~\ref{thm:np-all-d}, Proposition~\ref{prop:d5-large}, Proposition~\ref{prop:inter-d}, and Proposition~\ref{prop:small-d} is specified completely in Table~\ref{tab:spec}.
+
+\begin{table}[ht]
+\centering
+\caption{Complete reproducibility specification of all 256 bit Arb box partitions, quadrature zones ($\delta = 1/100$), and cutoffs in \texttt{verify/verify\_zero\_float.py}.}
+\label{tab:spec}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l l l r r r r r@{}}
+\toprule
+Result / Regime & $p$ range & $s$ values / range & $t_{\mathrm{mono}}$ & $t_{\mathrm{mid}}$ & $t_{\mathrm{cut}}$ & $(N_{\mathrm{fine}}, N_{\mathrm{coarse}})$ & $N_p$ ($N_s$) \\
+\midrule
+Thm.~\ref{thm:np-all-d} ($\Gamma$ min) & $u \in [1, 2]$ & (pointwise) & n/a & n/a & n/a & (closed form) & $64$ \\
+Thm.~\ref{thm:np-all-d} ($t = 1$, $6 \le d \le 21$) & $[d-4, d-2]$ & (closed form) & n/a & n/a & n/a & (closed form) & $32$/dim \\
+Prop.~\ref{prop:d5-large}(1) ($d = 5$ proj.) & $[1, 6/5]$ & (closed form) & n/a & n/a & n/a & (closed form) & $20$ \\
+Prop.~\ref{prop:d5-large}(2) ($d = 5$ NP) & $[6/5, 3]$ & (closed form) & n/a & n/a & n/a & (closed form) & $360$ \\
+Prop.~\ref{prop:inter-d} ($d = 10$) & $[6, 9]$ & $13/5$, $[13/5, 6]$, $6$ & n/a & n/a & $t_0(d)$ & (closed form) & $240$ ($60$) \\
+Prop.~\ref{prop:inter-d} ($11 \le d \le 15$) & $[d-4, d-1]$ & $13/5$, $[13/5, 6]$, $6$ & n/a & n/a & $t_0(d)$ & (closed form) & $60$ ($60$) \\
+Prop.~\ref{prop:inter-d} ($16 \le d \le 49$) & $[d-4, d-1]$ & $13/5$, $[13/5, 6]$, $6$ & n/a & n/a & $t_0(d)$ & (closed form) & $24$ ($24$) \\
+Prop.~\ref{prop:small-d}(1) ($d = 3$) & $[1, 2]$ & $8/3$, $4$ ($s \ge 4$ tail) & $3$ & $4$ & $24$, $16$ & $(400, 400)$, $(400, 300)$ & $400$ ($200$) \\
+Prop.~\ref{prop:small-d}(2) ($d = 5$) & $[1, 6/5]$ & $7/5$, $2$ & $4$ & $8$ & $24$, $18$ & $(500, 300)$, $(500, 250)$ & $60$ \\
+Prop.~\ref{prop:small-d}(3) ($d = 5$) & $[1, 4]$ & $8/3$, $4$ ($s \ge 4$ tail) & $4$ & $8$ & $22$, $16$ & $(800, 300)$, $(800, 250)$ & $450$ \\
+Prop.~\ref{prop:small-d}(3) ($d = 6$) & $[2, 5]$ & $8/3$, $4$ ($s \ge 4$ tail) & $4$ & $8$ & $22$, $16$ & $(450, 300)$, $(450, 250)$ & $180$ \\
+Prop.~\ref{prop:small-d}(3) ($7 \le d \le 9$) & $[d-4, d-1]$ & $8/3$, $4$ ($s \ge 4$ tail) & $4$ & $8$ & $24$, $18$ & $(450, 300)$, $(450, 250)$ & $180$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{proposition}[Certified Integral Bounds for $d \in \{3, 5, 6, 7, 8, 9\}$]\label{prop:small-d}
 \leavevmode
@@ -731,20 +815,23 @@ $10 \le d \le 49$ (closed form) & $1{,}356$ & $0.009225$ & $0.109118$ & $0.10912
 \end{table}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Combine the known ranges \cite{CKT, CST} with our results on the remaining open strips:
+Combine the known ranges \cite{CKT, CST} with Theorem~\ref{thm:phase}(2) (which establishes the global uniqueness of $q_d^*$ and the exact comparison between $c_{d,2}(q)$ and $c_{d,\infty}(q)$ across all of $(-(d-1), 2)$) and our bounds on the remaining open strips:
 \begin{itemize}
-\item \textbf{Dimension $d = 3$, $p \in (1, 2)$:} If $\max_k a_k \ge 2^{-1/2}$, Theorem~\ref{thm:pointwise} yields $\E|\sum a_k \xi_k|^{-p} \le C_{3,2}(p)$ with strict inequality unless exactly two weights equal $2^{-1/2}$. If $\max_k a_k \le 2^{-1/2}$, \eqref{eq:fourier-holder} and Proposition~\ref{prop:small-d}(1) yield $\E|\sum a_k \xi_k|^{-p} \le \kappa_{3,p}\Psi_{3,p}(2) = C_{3,2}(p)$, with strict inequality whenever $\max_k a_k < 2^{-1/2}$ because $\Psi_{3,p}(s) < \Psi_{3,p}(2)$ strictly for every $s > 2$.
-\item \textbf{Dimension $d = 5$, $p \in (1, 4)$:} For $p \in (1, 6/5]$, Proposition~\ref{prop:d5-large}(1) handles $\max_k a_k > \sqrt{5/7}$, while \eqref{eq:fourier-holder} and Proposition~\ref{prop:small-d}(2) and (3) handle $\max_k a_k \le \sqrt{5/7}$.
-For $p \in [6/5, 3]$, Lemma~\ref{lem:rot-ind} combines Proposition~\ref{prop:small-d}(3) (balanced weights) and Proposition~\ref{prop:d5-large}(2) (base case $n = 2$).
+\item \textbf{Dimension $d = 3$, $p \in (1, 2)$:} By Theorem~\ref{thm:phase}(1) and (2), $D_3(p) > 1$ on $[1, 2)$, so $\max(C_{3,2}(p), C_{3,\infty}(p)) = C_{3,2}(p)$.
+If $\max_k a_k \ge 2^{-1/2}$, Theorem~\ref{thm:pointwise} yields $\E|\sum a_k \xi_k|^{-p} \le C_{3,2}(p)$ with strict inequality unless exactly two weights equal $2^{-1/2}$. If $\max_k a_k \le 2^{-1/2}$, \eqref{eq:fourier-holder} and Proposition~\ref{prop:small-d}(1) yield $\E|\sum a_k \xi_k|^{-p} \le \kappa_{3,p}\Psi_{3,p}(2) = C_{3,2}(p)$, with strict inequality whenever $\max_k a_k < 2^{-1/2}$ because $\Psi_{3,p}(s) < \Psi_{3,p}(2)$ strictly for every $s > 2$.
+\item \textbf{Dimension $d = 5$, $p \in (1, 4)$:} For $p \in (1, 6/5]$, Proposition~\ref{prop:d5-large}(1) handles $\max_k a_k > \sqrt{5/7}$, while \eqref{eq:fourier-holder} and Proposition~\ref{prop:small-d}(2) and (3) (together with $\Psi_{5,p}(2) < \Psi_{5,p}(\infty)$ by Theorem~\ref{thm:phase}(2)) handle $\max_k a_k \le \sqrt{5/7}$.
+For $p \in [6/5, 3]$, Theorem~\ref{thm:phase}(2) gives $D_5(p) < 1$ (so $\max(\Psi_{5,p}(2), \Psi_{5,p}(\infty)) = \Psi_{5,p}(\infty)$), whence \eqref{eq:fourier-holder} and Proposition~\ref{prop:small-d}(3) verify hypothesis~(i) of Lemma~\ref{lem:rot-ind}; combining this with Proposition~\ref{prop:d5-large}(2) (hypothesis~(ii)) yields $\E|\sum a_k \xi_k|^{-p} \le C_{5,\infty}(p)$.
 For $p \in [3, 4)$, Theorem~\ref{thm:pointwise} handles $\max_k a_k \ge 2^{-1/2}$ and \eqref{eq:fourier-holder} plus Proposition~\ref{prop:small-d}(3) handle $\max_k a_k \le 2^{-1/2}$.
 \item \textbf{Dimensions $d \ge 6$, $p \in (d-4, d-1)$:} Balanced weights ($\max_k a_k \le 2^{-1/2}$) follow from \eqref{eq:fourier-holder} together with Proposition~\ref{prop:small-d}(3) ($6 \le d \le 9$), Proposition~\ref{prop:inter-d} ($10 \le d \le 49$), and Theorem~\ref{thm:all-d-ge-50} ($d \ge 50$).
-Dominant weights ($\max_k a_k > 2^{-1/2}$) follow from Lemma~\ref{lem:rot-ind} and Theorem~\ref{thm:np-all-d} for $p \in (d-4, d-2]$, and directly from Theorem~\ref{thm:pointwise} for $p \in [d-2, d-1)$.
+For $p \in (d-4, d-2]$, Theorem~\ref{thm:phase}(2) guarantees $D_d(p) < 1$ (i.e., $C_{d,2}(p) < C_{d,\infty}(p)$), so the balanced weight bound gives hypothesis~(i) of Lemma~\ref{lem:rot-ind} with constant $C_{d,\infty}(p)$; combining Lemma~\ref{lem:rot-ind} with Theorem~\ref{thm:np-all-d} closes all dominant weights ($\max_k a_k > 2^{-1/2}$) on $(d-4, d-2]$.
+Finally, for $p \in [d-2, d-1)$, Theorem~\ref{thm:pointwise} closes all dominant weights directly.
 \end{itemize}
 Finally, for every $p \in (p_d^*, d-1)$, $C_{d,2}(p) > C_{d,\infty}(p)$ and $\Psi_{d,p}(s) < \Psi_{d,p}(2)$ strictly for every $s > 2$ (since $\Psi_{d,p}(s) \le \Psi_{d,p}(\infty) < \Psi_{d,p}(2)$ for all $s \ge s_0$ and strictness holds in H\"older interpolation on $(2, s_0)$).
 Together with the equality characterization in Theorem~\ref{thm:pointwise}, equality holds in \eqref{eq:main-neg} for $p \in (p_d^*, d-1)$ if and only if exactly two weights are nonzero and equal to $2^{-1/2}$.
 \end{proof}
 
-Table~\ref{tab:transitions} records certified 20 decimal digit enclosures of the Haagerup phase transitions $q_d^* = -p_d^*$ produced by 110 steps of outward rounded Arb bisection (verified to width $< 10^{-28}$ and cross checked to 50 digits in \texttt{mpmath}).
+Table~\ref{tab:transitions} records certified 20 decimal digit enclosures of the Haagerup phase transitions $q_d^* = -p_d^*$.
+Each bracket starts from the explicit rational interval $[7/10, 9/10]$ ($d = 3$) or $[d - 2, d - 1 - 1/1000]$ ($d \ge 5$), verified at both endpoints by 256 bit Arb evaluation of $C_{d,2}(p) - C_{d,\infty}(p)$ via \eqref{eq:Cd2} and \eqref{eq:Cdinf}, and executes $110$ exact rational midpoint bisection steps (yielding rational width $< 10^{-30}$) followed by exact integer outward floor and ceiling conversion to 28 decimal places (cross checked to 50 digits in \texttt{mpmath}).
 
 \begin{table}[ht]
 \centering
@@ -768,50 +855,53 @@ $8$ & $-6.49116462332384957244\dots$ & $0.5088353767\dots$ & & & \\
 
 \section{Verification Architecture and Proof Artifact Provenance}\label{sec:provenance}
 
-All computational certificates, independent precision checks, adversarial negative controls, and Lean 4.36.0 proofs are publicly archived under the MIT license at
+All computational certificates, high precision numerical checks, adversarial negative controls, and Lean 4.36.0 integer and discrete core proofs are publicly archived under the MIT license at
 \begin{center}
 \url{https://github.com/lluiseriksson/spherical-khinchin-all-d}
 \end{center}
 and reproduce deterministically via \texttt{./run\_all.sh}.
-The verification stack consists of four independent layers:
+The verification stack uses four cross checking layers built on distinct arithmetic engines (developed within the same research pipeline, so they guard against implementation and numerical errors rather than constituting independent third party audits):
 \begin{enumerate}
-\item \textbf{Zero float exact $\mathbb{Q}$ and Arb ball verifier (\texttt{verify/verify\_zero\_float.py}):} Passes an internal AST audit of \texttt{(0, 0, 0)} (zero float literals, zero \texttt{float()} calls, zero floating point library imports), using only exact Python \texttt{Fraction} and 256 bit \texttt{python-flint} Arb interval arithmetic. Emits \texttt{verify/certificate.json} with \texttt{status = ALL\_PASS} and SHA256 digest
+\item \textbf{Zero float exact $\mathbb{Q}$ and Arb ball verifier (\texttt{verify/verify\_zero\_float.py}):} Uses exact Python \texttt{Fraction} and 256 bit \texttt{python-flint} Arb interval arithmetic (all grids and enclosure rules are documented in Table~\ref{tab:spec}).
+A syntactic AST guard confirms \texttt{(0, 0, 0)} (zero float literals, zero \texttt{float()} calls, zero floating point library imports); note that this AST check enforces the absence of floating point operations syntactically rather than formally proving script soundness.
+It emits \texttt{verify/certificate.json} with \texttt{status = ALL\_PASS} and SHA256 digest
 \begin{center}
 \footnotesize\texttt{6e5699a2982be1212c623c42a21336e5e2ba0aacb0f5b133b046db0747c7e12e}.
 \end{center}
-\item \textbf{Independent 50 digit \texttt{mpmath} verifier (\texttt{verify/hp\_check.py}):} Independently validates all 11 phase transitions inside the Arb brackets, the Kummer spherical integral identity to 35+ digits, the Sturm zero and Rayleigh bounds across $d \in \{4, \dots, 50\}$, and direct quadrature of $\Psi_{d,p}(s)$ and three summand Fourier expectations on adversarial weights (83 checks, \texttt{HP\_ALL\_PASS}).
+\item \textbf{50 digit \texttt{mpmath} cross check (\texttt{verify/hp\_check.py}):} Cross checks all 11 phase transitions inside the Arb brackets, the Kummer spherical integral identity to 35+ digits, the Sturm zero and Rayleigh bounds across $d \in \{4, \dots, 50\}$, and direct quadrature of $\Psi_{d,p}(s)$ and three summand Fourier expectations on adversarial weights (83 checks, \texttt{HP\_ALL\_PASS}).
 \item \textbf{Adversarial test suite (\texttt{tests/test\_verification.py}):} Runs cleanly under \texttt{pytest -W error} (10 tests), including negative controls confirming that $V_4(8/5) < 0$ past the first zero $z_0$, that $p < d - 4$ flips the $k = 2$ hypergeometric coefficient positive, that $p < d - 2$ reverses the monotonicity of $\E|e_1 + t\xi|^{-p}$, that the NP base fails at $d = 5, p = 1, t = 0$, and that artificially tightening the H\"older threshold below the true ratio triggers assertion failure.
-\item \textbf{Pure \texttt{Init} Lean 4.36.0 formalization (\texttt{lean/SphericalKhinchin/*.lean}):} Compiles with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice}.
-Running \texttt{lean/AuditAxioms.lean} confirms that every one of the 31 formalized theorems depends solely on axioms within $\{\texttt{propext}, \texttt{Quot.sound}\}$ (with 9 \texttt{decide} certificates depending on no axioms at all).
+\item \textbf{Pure \texttt{Init} Lean 4.36.0 integer and discrete cores (\texttt{lean/}):} All Lean modules under \texttt{SphericalKhinchin} compile cleanly with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero \texttt{Classical.choice}.
+Running \texttt{lean/AuditAxioms.lean} confirms that every one of the 32 formalized theorems depends solely on axioms within $\{\texttt{propext}, \texttt{Quot.sound}\}$ (with 9 \texttt{decide} certificates depending on no axioms at all).
+Because pure \texttt{Init} Lean 4 has no real number library, these 32 theorems kernel check the exact integer, cleared denominator rational, and abstract discrete algebraic cores underlying our analytic arguments (not the real variable transcendental analysis itself).
 \end{enumerate}
 
-Table~\ref{tab:provenance} maps each theorem and lemma in the manuscript to its exact verification artifacts.
-Notice that the transcendental special function identities (the Hadamard product of $J_\nu$, Sonin's differential inequality, Kummer's hypergeometric transformation, and Stirling/Robbins bounds) are proved classically in Sections~\ref{sec:phase} to \ref{sec:small-d} and cross checked numerically to 50 digits, while all finite dimensional interval inequalities are certified by Arb and all discrete algebraic, polynomial, and sign regime lemmas are kernel checked in Lean 4.36.0.
+Table~\ref{tab:provenance} maps each manuscript result honestly to its exact analytic proof, its 256 bit Arb / 50 digit \texttt{mpmath} checks, and the specific integer or discrete algebraic core theorems kernel checked in pure \texttt{Init} Lean 4.36.0.
+All transcendental special function identities (Legendre duplication, Laplace and Binet digamma/trigamma integrals, Hadamard product of $J_\nu$, Sonin's differential inequality, Kummer's hypergeometric transformation, and Stirling/Robbins bounds) are proved classically in Sections~\ref{sec:phase} to \ref{sec:small-d}.
 
 \begin{table}[ht]
 \centering
-\caption{Theorem to artifact provenance map linking manuscript results to machine checked files.}
+\caption{Manuscript to artifact provenance map. The Lean column lists exact pure \texttt{Init} Lean 4.36.0 integer, cleared denominator rational, and abstract discrete algebraic cores (not real variable transcendental proofs).}
 \label{tab:provenance}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{5.8cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{5.2cm} >{\raggedright\arraybackslash}p{6.4cm}@{}}
 \toprule
-Manuscript Result & Zero Float Arb / \texttt{mpmath} & Lean 4.36.0 (\texttt{Init} only) \\
+Manuscript Result & Arb / \texttt{mpmath} Verification & Lean 4.36.0 (\texttt{Init} only) Integer / Discrete Cores \\
 \midrule
-Theorem~\ref{thm:phase} ($D_d$, $q_d^*$) & \texttt{certify\_phase\_transitions}, \texttt{hp\_check.py} & \texttt{critical\_ratio\_step\_d\_ge\_3}, \texttt{binomial2\_step\_nat} \\
-Theorem~\ref{thm:pointwise} ($p \in [d-2, d-1)$) & \texttt{check\_kummer\_hypergeometric}, \texttt{test\_d3\_exact\_...} & \texttt{hypergeom\_coeff\_nonneg\_ge\_dm2}, \texttt{poch2\_nonneg} \\
-Lemma~\ref{lem:rot-ind} and Theorem~\ref{thm:np-all-d} & \texttt{verify\_np\_base\_cases} ($d = 6$ to $23$) & \texttt{extended\_concavity\_symmetric}, \texttt{hypergeom\_coeff\_neg\_in\_d4\_d2}, \texttt{np\_step\_all\_d\_ge\_10} \\
-Proposition~\ref{prop:d5-large} ($d = 5$ split) & \texttt{verify\_np\_base\_cases} ($d = 5$, 360 boxes) & \texttt{np\_base\_d6\_p2\_t0\_exact}, \texttt{np\_base\_d8\_p4\_t0\_strict} \\
-Lemmas~\ref{lem:rayleigh} and \ref{lem:quad-shift} & \texttt{check\_sturm\_and\_rayleigh}, \texttt{test\_quadratic\_shift} & \texttt{rayleigh\_sigma4\_int}, \texttt{quad\_shift\_int}, \texttt{quad\_shift\_scaled} \\
-Lemma~\ref{lem:sturm-sonin} (Sturm and Sonin) & \texttt{verify\_sturm\_polynomial}, \texttt{check\_sturm\_and\_rayleigh} & \texttt{sturm\_potential\_bound}, \texttt{sturm\_V4\_pos\_at\_31\_20}, \texttt{sturm\_poly\_deriv\_numerator\_pos}, \texttt{sonin\_denom\_bound} \\
-Theorem~\ref{thm:all-d-ge-50} ($d \ge 50$) & \texttt{verify\_all\_d\_ge\_50} & \texttt{all\_d50\_peak\_base\_deriv\_neg}, \texttt{all\_d50\_peak\_base\_lt\_one}, \texttt{all\_d50\_dlog6\_slope\_pos} \\
-Propositions~\ref{prop:inter-d} and \ref{prop:small-d} & \texttt{verify\_intermediate\_d\_10\_to\_49}, \texttt{verify\_small\_dimensions} & Transcendental Arb certification; 31 structural Lean lemmas \\
+Theorem~\ref{thm:phase} ($D_d$, $q_d^*$) & \texttt{certify\_phase\_transitions} (110 steps), \texttt{hp\_check.py} & \texttt{critical\_ratio\_step\_d\_ge\_3}, \texttt{binomial2\_step\_nat}, \texttt{h\_prime\_zero\_numer\_pos} (integer step and $h'(0)$ numerators) \\
+Theorem~\ref{thm:pointwise} ($p \in [d-2, d-1)$) & \texttt{check\_kummer\_hypergeometric}, \texttt{test\_d3\_exact\_...} & \texttt{hypergeom\_coeff\_nonneg\_ge\_dm2}, \texttt{poch2\_nonneg} (integer Pochhammer nonnegativity core) \\
+Lemma~\ref{lem:rot-ind} and Theorem~\ref{thm:np-all-d} & \texttt{verify\_np\_base\_cases} ($d = 6$ to $23$, Table~\ref{tab:spec}) & \texttt{extended\_concavity\_symmetric} (abstract discrete envelope), \texttt{hypergeom\_coeff\_neg\_in\_d4\_d2}, \texttt{np\_step\_all\_d\_ge\_10} \\
+Proposition~\ref{prop:d5-large} ($d = 5$ split) & \texttt{verify\_np\_base\_cases} ($d = 5$, $20 + 360$ boxes) & \texttt{np\_base\_d6\_p2\_t0\_exact}, \texttt{np\_base\_d8\_p4\_t0\_strict} (rational boundary identities at $d = 6, 8$) \\
+Lemmas~\ref{lem:rayleigh} and \ref{lem:quad-shift} & \texttt{check\_sturm\_and\_rayleigh}, \texttt{test\_quadratic\_shift} & \texttt{rayleigh\_sigma4\_int}, \texttt{quad\_shift\_int}, \texttt{quad\_shift\_scaled} (cleared denominator integer identities) \\
+Lemma~\ref{lem:sturm-sonin} (Sturm and Sonin) & \texttt{verify\_sturm\_polynomial}, \texttt{check\_sturm\_and\_rayleigh} & \texttt{sturm\_potential\_bound}, \texttt{sturm\_V4\_pos\_at\_31\_20}, \texttt{sturm\_poly\_deriv\_numerator\_pos}, \texttt{sturm\_alternating\_ratio\_lt\_one}, \texttt{sonin\_denom\_bound} \\
+Theorem~\ref{thm:all-d-ge-50} ($d \ge 50$) & \texttt{verify\_all\_d\_ge\_50} (closed form) & \texttt{all\_d50\_peak\_base\_deriv\_neg}, \texttt{all\_d50\_peak\_base\_monotone\_numer}, \texttt{all\_d50\_peak\_base\_lt\_one}, \texttt{all\_d50\_dlog6\_slope\_pos} \\
+Propositions~\ref{prop:inter-d} and \ref{prop:small-d} & \texttt{verify\_intermediate\_d\_10\_to\_49}, \texttt{verify\_small\_dimensions} (Table~\ref{tab:spec}) & Transcendental Arb certification (no Lean real analysis claimed) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{AI Assistance Disclosure.}
-Portions of the proof discovery, Arb interval script generation, Lean 4.36.0 formalization, and manuscript drafting were assisted by large language models under human mathematical direction and oversight; all mathematical proofs, exact rational certificates, 50 digit checks, and Lean kernel checks were independently verified.
+Portions of the proof discovery, Arb interval script generation, Lean 4.36.0 formalization, and manuscript drafting were assisted by large language models under human mathematical direction and oversight; all mathematical arguments were audited line by line and cross checked across the verification stack above.
 
 \begin{thebibliography}{99}
 

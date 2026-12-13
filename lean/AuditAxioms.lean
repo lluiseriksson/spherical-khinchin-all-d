@@ -31,3 +31,4 @@ import SphericalKhinchin
 #print axioms SphericalKhinchin.all_d50_dlog6_slope_pos
 #print axioms SphericalKhinchin.all_d50_peak_base_lt_one
 #print axioms SphericalKhinchin.all_d50_peak_base_monotone_numer
+#print axioms SphericalKhinchin.h_prime_zero_numer_pos

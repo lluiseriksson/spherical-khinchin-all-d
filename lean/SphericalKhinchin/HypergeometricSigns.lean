@@ -215,4 +215,23 @@ theorem critical_ratio_step_d_ge_3 (d : Nat) (hd : 3 ≤ d) :
   rw [← hre] at hstrict
   exact nat_lt_of_mul_lt_mul_left hstrict
 
+/-- Exact algebraic numerator bound underlying `(log D_d)'(0) < 0` for all `d >= 3`:
+    `2 * d - 1 < d * (d - 1) * (d - 2)`, equivalently `d^2 * (d - 3) + 1 > 0`. -/
+theorem h_prime_zero_numer_pos (d : Nat) (hd : 3 ≤ d) :
+    2 * d - 1 < d * (d - 1) * (d - 2) := by
+  obtain ⟨k, hk⟩ : ∃ k, d = k + 3 := ⟨d - 3, by omega⟩
+  subst hk
+  have h1 : k + 3 - 1 = k + 2 := by omega
+  have h2 : k + 3 - 2 = k + 1 := by omega
+  have h3 : 2 * (k + 3) - 1 = 2 * k + 5 := by omega
+  rw [h1, h2, h3]
+  have e1 : (k + 3) * (k + 2) = k * k + 5 * k + 6 := by
+    rw [Nat.add_mul, Nat.mul_add, Nat.mul_add, Nat.mul_comm k 2]
+    omega
+  rw [e1, Nat.mul_add, Nat.mul_one]
+  have e2 : (k * k + 5 * k + 6) * k = k * k * k + 5 * (k * k) + 6 * k := by
+    rw [Nat.add_mul, Nat.add_mul, Nat.mul_assoc 5 k k]
+  rw [e2]
+  omega
+
 end SphericalKhinchin
