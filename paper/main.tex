@@ -108,7 +108,7 @@ Equivalently, for every $p \in (0, d-1)$ and all $a_1, \dots, a_n \ge 0$ with $\
 \begin{equation}\label{eq:main-neg}
 \E\Bigl|\sum_{k=1}^n a_k \xi_k\Bigr|^{-p} \le \max\bigl(C_{d,2}(p),\, C_{d,\infty}(p)\bigr).
 \end{equation}
-Moreover, whenever $p \in (p_d^*, d-1)$ (equivalently $-(d-1) < q < q_d^*$), equality holds in \eqref{eq:main-neg} if and only if exactly two weights are nonzero and equal to $2^{-1/2}$.
+Moreover, whenever $p \in (\max(p_d^*, d-2),\, d-1)$ (equivalently $-(d-1) < q < \min(q_d^*, -(d-2))$, which equals the entire two point regime $-(d-1) < q < q_d^*$ for every $d \ge 4$, and $-2 < q < -1$ for $d = 3$), equality holds in \eqref{eq:main-neg} if and only if exactly two weights are nonzero and equal to $2^{-1/2}$.
 \end{theorem}
 
 Combined with Haagerup \cite{Haa} ($d = 1$), K\"onig \cite{Ko} and Rapaport, Tkocz, and Wu \cite{RTW} ($d = 2$), and Chasapis, Singh, and Tkocz \cite{CST} ($d = 4$), Theorem~\ref{thm:main} completes every row of \cite[Table~1]{CST}, as summarized in Table~\ref{tab:status}.
@@ -192,7 +192,7 @@ In the subharmonic complementary strip $p \in [d-4, d-2]$ for $d \ge 6$, we repl
 For $d = 5$, where the induction base strictly fails near $p = 1$, we split into superharmonic projection on $[1, 6/5]$ and certified three term concavity on $[6/5, 3]$ (Proposition~\ref{prop:d5-large}).
 
 \item \textbf{Balanced weights ($\max_k a_k \le 2^{-1/2}$).}
-By the Fourier representation of negative moments \cite[Corollary~5]{CST} and H\"older's inequality, for $\sum_{k=1}^n a_k^2 = 1$ with $s_k = a_k^{-2} \ge 2$,
+By the Fourier representation of negative moments \cite[Corollary~5]{CST} (valid for all $0 < p < d - 1$ and $n \ge 2$ with $a_k > 0$) and H\"older's inequality, for $\sum_{k=1}^n a_k^2 = 1$ with $s_k = a_k^{-2} > 2p/(d-1)$,
 \begin{equation}\label{eq:fourier-holder}
 \E\Bigl|\sum_{k=1}^n a_k \xi_k\Bigr|^{-p} = \kappa_{d,p}\int_0^\infty \biggl(\prod_{k=1}^n \jj_\nu(a_k t)\biggr) t^{p-1}\,\dd t \le \kappa_{d,p}\prod_{k=1}^n \Psi_{d,p}(a_k^{-2})^{a_k^2},
 \end{equation}
@@ -200,6 +200,7 @@ where $\nu = (d-2)/2$, $\jj_\nu(t) = 2^\nu \Gamma(\nu+1) t^{-\nu} J_\nu(t)$ is t
 \[
 \kappa_{d,p} = 2^{1-p}\frac{\Gamma\bigl((d-p)/2\bigr)}{\Gamma(d/2)\,\Gamma(p/2)}, \qquad \Psi_{d,p}(s) := s^{p/2}\int_0^\infty |\jj_\nu(t)|^s t^{p-1}\,\dd t.
 \]
+By the decay $|\jj_\nu(t)| = O(t^{-(d-1)/2})$ as $t \to \infty$ (Lemma~\ref{lem:sturm-sonin}), $\Psi_{d,p}(s)$ is finite whenever $s > 2p/(d-1)$; this integrability condition holds automatically for all balanced weights ($s_k \ge 2 > 2p/(d-1)$ for every $p < d - 1$) as well as for $s_k \ge 7/5$ when $d = 5$ and $p \in [1, 6/5]$ (since $7/5 > 3/5 \ge 2p/4$).
 Note that $\kappa_{d,p}\Psi_{d,p}(2) = C_{d,2}(p)$ and $\kappa_{d,p}\Psi_{d,p}(\infty) = C_{d,\infty}(p)$, with $\Psi_{d,p}(\infty) = \frac{1}{2}(2d)^{p/2}\Gamma(p/2)$.
 Thus balanced weights follow immediately from the single parameter integral inequality
 \begin{equation}\label{eq:psi-target}
@@ -224,7 +225,7 @@ Applying Legendre's duplication formula $\Gamma(d - p - 1) = \pi^{-1/2} 2^{d - p
 \begin{equation}\label{eq:Dd-dup}
 D_d(p) = d^{-p/2}\,\frac{2^{d-2}\,\Gamma(d/2)^2}{\sqrt{\pi}} \cdot \frac{\Gamma\bigl((d - p - 1)/2\bigr)}{\Gamma\bigl((d - p)/2\bigr)\,\Gamma(d - 1 - p/2)}.
 \end{equation}
-By the duplication identity $\Gamma(d-1) = \pi^{-1/2} 2^{d-2}\Gamma((d-1)/2)\Gamma(d/2)$, direct substitution gives $D_d(0) = 1$ and $D_d(-2) = d \cdot \frac{(d-1)/2}{(d/2)(d-1)} = 1$, matching $C_{d,2}(0) = C_{d,\infty}(0) = C_{d,2}(-2) = C_{d,\infty}(-2) = 1$.
+By the duplication identity $\Gamma(d-1) = \pi^{-1/2} 2^{d-2}\Gamma((d-1)/2)\Gamma(d/2)$, direct substitution into \eqref{eq:Dd-dup} gives $D_d(0) = 1$, and using $\Gamma((d+1)/2) = \frac{d-1}{2}\Gamma((d-1)/2)$, $\Gamma((d+2)/2) = \frac{d}{2}\Gamma(d/2)$, and $\Gamma(d) = (d-1)\Gamma(d-1)$ gives $D_d(-2) = d \cdot \frac{(d-1)/2}{(d/2)(d-1)} = 1$, matching $C_{d,2}(0) = C_{d,\infty}(0) = C_{d,2}(-2) = C_{d,\infty}(-2) = 1$.
 
 \emph{Part 1 (Exact harmonic evaluation and trichotomy).}
 Setting $p = d - 2$ in \eqref{eq:Cd2} gives $C_{d,2}(d-2) = 2^{(d-2)/2}\Gamma(d/2)\Gamma(1)/(\Gamma(1)\Gamma(d/2)) = 2^{(d-2)/2}$, and setting $p = d - 2$ in \eqref{eq:Dd-formula} yields $D_d(d-2) = 2^{d-2}\Gamma(d/2)\, d^{-(d-2)/2}$.
@@ -233,7 +234,7 @@ For every $d \ge 3$, the two step ratio satisfies
 \[
 \frac{D_{d+2}(d)}{D_d(d-2)} = \frac{2^d\,\Gamma(d/2 + 1)\, d^{(d-2)/2}}{2^{d-2}\,\Gamma(d/2)\,(d+2)^{d/2}} = \frac{2}{(1 + 2/d)^{d/2}} < 1,
 \]
-because the two term binomial expansion gives $(1 + 2/d)^d \ge 1 + 2 + 2(d - 1)/d = 5 - 2/d > 4$ for every $d \ge 3$ (integer core formalized in Lean as \texttt{critical\_ratio\_step\_d\_ge\_3}).
+because the two term binomial expansion gives $(1 + 2/d)^d \ge 1 + 2 + 2(d - 1)/d = 5 - 2/d > 4$ for every $d \ge 3$ (integer core $4 d^d < (d + 2)^d$ formalized in Lean as \texttt{critical\_ratio\_step\_d\_ge\_3}).
 By induction from $d = 5$ and $d = 6$, we obtain $D_d(d-2) < 1$ for every $d \ge 5$.
 
 \emph{Part 2 (Global single inflection, negative slope at $0$, and uniqueness on $(-(d-1), 2)$).}
@@ -288,7 +289,7 @@ Summing both bounds yields, for every $d \ge 3$,
 \[
 2 h'(0) < -\frac{1}{d} - \frac{1}{2d^2} + \frac{1}{2(d - 1)} + \frac{1}{2(d - 1)^2} = -\frac{d^2(d - 3) + 1}{2 d^2 (d - 1)^2} < 0
 \]
-(the integer numerator inequality $2d - 1 < d(d-1)(d-2)$ is kernel checked in Lean as \texttt{h\_prime\_zero\_numer\_pos}).
+(the equivalent integer numerator inequality $2d - 1 < d(d-1)(d-2)$, i.e.\ $d^2(d-3) + 1 > 0$, is checked in Lean as \texttt{h\_prime\_zero\_numer\_pos}).
 
 Now apply Rolle's theorem on $[-2, d-1)$.
 Because $h''$ has at most one zero on $(-2, d-1)$, $h'$ has at most two zeros on $(-2, d-1)$, and therefore $h$ has at most three zeros on $[-2, d-1)$.
@@ -320,7 +321,9 @@ By Stirling's formula, $\Gamma(d/2) = \sqrt{2\pi}(d/2)^{(d-1)/2}e^{-d/2}(1 + O(d
 \[
 R(d) = \frac{2^{d-1}}{d^{(d-1)/2}\,\pi} \cdot \sqrt{2\pi}\,\Bigl(\frac{d}{2}\Bigr)^{(d-1)/2} e^{-d/2} \cdot \sqrt{\frac{d}{2}}\bigl(1 + O(d^{-1})\bigr) = \sqrt{\frac{d}{2\pi}}\,\Bigl(\frac{2}{e}\Bigr)^{d/2}\bigl(1 + O(d^{-1})\bigr).
 \]
-In particular, $\varepsilon_d = O(R(d))$ is exponentially small in $d$, so $(d/4)^{\varepsilon_d/2} = 1 + O(\varepsilon_d \log d) = 1 + O(d^{-1})$ and the remaining Gamma ratio is $1 + O(\varepsilon_d \log d) = 1 + O(d^{-1})$, establishing \eqref{eq:pstar-asymp}.
+Since $\varepsilon_d \in (0, 1)$, we have the a priori bounds $(d/4)^{\varepsilon_d/2} \le \sqrt{d}/2$ and $\Gamma(1 + \varepsilon_d)\Gamma(1/2)^2 / \Gamma((1 + \varepsilon_d)/2)^2 = O(1)$, while $\Gamma((d-1)/2)/\Gamma((d-1+\varepsilon_d)/2) \le 1$ for $d \ge 4$ (as $\Gamma$ is increasing on $[3/2, \infty)$).
+Thus $\varepsilon_d = O(\sqrt{d}\, R(d)) = O(d(2/e)^{d/2})$.
+Bootstrapping this exponentially small bound back into the display above gives $(d/4)^{\varepsilon_d/2} = 1 + O(\varepsilon_d \log d) = 1 + O(d^{-1})$ and $\Gamma(1+\varepsilon_d)\Gamma(1/2)^2\Gamma((d-1)/2)/(\Gamma((1+\varepsilon_d)/2)^2\Gamma((d-1+\varepsilon_d)/2)) = 1 + O(\varepsilon_d \log d) = 1 + O(d^{-1})$, establishing \eqref{eq:pstar-asymp}.
 \end{proof}
 
 \section{Universal Large Weight Reductions Across All Dimensions}\label{sec:large-weights}
@@ -379,11 +382,11 @@ Following Nazarov and Podkorytov \cite{NP} and Chasapis, Singh, and Tkocz \cite{
 \phi_p(x) = (1 + x)^{-p/2}, & x \ge 1.
 \end{cases}
 \end{equation}
-Because $\phi_p$ is strictly convex on $[0, \infty)$, $\Phi_p(x) \le \phi_p(x)$ for all $x \ge 0$, and $\Phi_p$ satisfies extended concavity: for all $a_-, a_+ \ge 0$ with $(a_- + a_+)/2 \le 1$,
+Because $\phi_p$ is strictly convex on $[0, \infty)$, $\Phi_p(x) \le \phi_p(x)$ for all $x \ge 0$, and $\Phi_p$ satisfies extended concavity: for all $a_-, a_+ \ge 0$ with $m := (a_- + a_+)/2 \le 1$,
 \begin{equation}\label{eq:ext-conc}
-\frac{\Phi_p(a_-) + \Phi_p(a_+)}{2} \le \Phi_p\Bigl(\frac{a_- + a_+}{2}\Bigr)
+\frac{\Phi_p(a_-) + \Phi_p(a_+)}{2} \le \Phi_p(m).
 \end{equation}
-(see \cite[Lemma~20]{CKT}; abstract discrete symmetric convexity reduction formalized in Lean as \texttt{extended\_concavity\_symmetric}).
+Indeed, assume $0 \le a_- \le a_+$: if $a_+ \le 1$, then convexity of $\phi_p$ on $[1, 2]$ gives $\phi_p(2 - m) \le \frac{1}{2}(\phi_p(2 - a_-) + \phi_p(2 - a_+))$, which is \eqref{eq:ext-conc}; if $a_+ > 1$, then $a_- < m \le 1 < a_+ \le 2$ and setting $z := a_+ + 1 - m > 1$ yields both $1 \le \min(a_+, 2 - m) \le \max(a_+, 2 - m) \le z$ (with sum $1 + z$) and $1 \le \min(2 - m, z) \le \max(2 - m, z) \le 2 - a_-$ (with sum $1 + (2 - a_-)$), so two applications of convexity give $\phi_p(a_+) + \phi_p(2 - m) \le \phi_p(1) + \phi_p(z)$ and $\phi_p(2 - m) + \phi_p(z) \le \phi_p(1) + \phi_p(2 - a_-)$, whose sum rearranges to $\phi_p(a_+) + 2\phi_p(2 - m) \le 2\phi_p(1) + \phi_p(2 - a_-)$, i.e.\ \eqref{eq:ext-conc} (abstract discrete convexity reduction formalized in Lean as \texttt{extended\_concavity\_symmetric}).
 
 \begin{lemma}[Dimension Free Rotational Invariance Induction Step]\label{lem:rot-ind}
 Fix $d \ge 4$ and $p \in (0, d-1)$. Suppose that:
@@ -452,7 +455,7 @@ For every $d \ge 10$, the factor $1 - \frac{1}{2}(2/3)^{(d-4)/2}$ is strictly in
 \[
 \frac{b_{d+2}}{b_d} = \frac{(d+2)^{(d-2)/2}}{2 d \cdot d^{(d-4)/2}} = \frac{1}{2}\Bigl(1 + \frac{2}{d}\Bigr)^{(d-2)/2} > 1,
 \]
-since $(1 + 2/d)^{d-2} > 4$ for every $d \ge 10$ (integer core formalized in Lean as \texttt{np\_step\_all\_d\_ge\_10}).
+since $(1 + 2/d)^{d-2} > 4$ for every $d \ge 10$ (integer core $4 d^{d-2} < (d + 2)^{d-2}$ formalized in Lean as \texttt{np\_step\_all\_d\_ge\_10}).
 By induction from $d = 10, 11$, we conclude $e^{f_0(d, d-4)} > 1$ for all $d \ge 7$ and $\ge 1$ for $d = 6$.
 
 \emph{Endpoint $t = 1$.}
@@ -697,7 +700,7 @@ For every integer $d \in \{10, \dots, 49\}$, every $p \in [d-4, d-1)$, and every
 
 \begin{proof}
 For each $d \in \{10, \dots, 49\}$, we first compute 256 bit FLINT/Arb point enclosures of $t_0(d) = t_1 + \frac{31}{20}t_1^{1/3}$ and $\rho(d) = C_{\mathrm{Sonin}}(d, t_0(d)) t_0(d)^{-(d-1)/2}$ via built in certified \texttt{arb.gamma}, \texttt{arb.sqrt}, and \texttt{arb.pi}.
-We partition $p \in [d-4, d-1]$ uniformly into $N_p$ rational Arb intervals $P_k = [d-4 + 3k/N_p,\, d-4 + 3(k+1)/N_p]$ with $N_p = 240$ ($d = 10$), $N_p = 60$ ($11 \le d \le 15$), and $N_p = 24$ ($16 \le d \le 49$) ($1{,}356$ $p$ intervals total), and partition $s \in [13/5, 6]$ uniformly into $N_s$ rational Arb intervals $S_j = [s_{\mathrm{lo}}, s_{\mathrm{hi}}]$ with $N_s = 60$ ($10 \le d \le 15$) and $N_s = 24$ ($16 \le d \le 49$) ($44{,}736$ $(p, s)$ boxes total).
+We partition $p \in [d-4, d-1]$ uniformly into $N_p$ rational Arb intervals $P_k = [d-4 + 3k/N_p,\, d-4 + 3(k+1)/N_p]$ with $N_p = 240$ ($d = 10$), $N_p = 60$ ($11 \le d \le 15$), and $N_p = 24$ ($16 \le d \le 49$) ($1{,}356$ $p$ intervals total), and partition $s \in [13/5, 6]$ uniformly into $N_s$ rational Arb intervals $S_j = [s_{\mathrm{lo}}, s_{\mathrm{hi}}]$ with $N_s = 60$ ($10 \le d \le 15$) and $N_s = 24$ ($16 \le d \le 49$) ($51{,}984$ $(p, s)$ boxes total).
 On each box $P_k \times S_j$:
 \begin{itemize}
 \item Because $s \mapsto M(d, p, s)$ is strictly increasing (Lemma~\ref{lem:quad-shift}(2)), we enclose $\sup_{s \in S_j} M(d, p, s)$ by direct 256 bit Arb interval evaluation of $M(d, P_k, s_{\mathrm{hi}})$ at the right endpoint $s_{\mathrm{hi}}$ (using \texttt{arb.sqrt}, \texttt{arb.log}, and \texttt{arb.exp}).
@@ -795,12 +798,13 @@ For each $d \in \{5, 6, 7, 8, 9\}$ on $p \in [d-4, d-1]$: (i) Arb quadrature acr
 
 \begin{table}[ht]
 \centering
-\caption{Certified minimum positive slacks from \texttt{verify/verify\_zero\_float.py} (256 bit Arb, AST \texttt{(0, 0, 0)}) for all six small dimensions $d \in \{3, 5, 6, 7, 8, 9\}$ and the intermediate range $10 \le d \le 49$.}
+\caption{Certified minimum positive slacks from \texttt{verify/verify\_zero\_float.py} (256 bit Arb, AST \texttt{(0, 0, 0)}) for $d \in \{3, 5, 6, 7, 8, 9\}$ and $10 \le d \le 49$. The final column reports $\max_{s \ge s_1} \partial_s \log(s T)$ for $d \ge 5$, and $\max_{p \in [1, 2],\, s \ge 4} \partial_s \log(s^{p/2}\pi^{-s}) = \frac{1}{4} - \log\pi$ for $d = 3$.}
 \label{tab:small-d}
 \small
+\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}l r l l l l@{}}
 \toprule
-Regime & $p$ boxes & $\min$ slack at $s_0$ & $\min$ mid slack & $\min$ tail slack & $\max \partial_s \log(s T)$ \\
+Regime & $p$ boxes & $\min$ slack at $s_0$ & $\min$ mid slack & $\min$ tail slack & Tail decay slope \\
 \midrule
 $d = 3$, $p \in [1, 2]$ & $400$ & $0.039949$ & $0.068889$ & $0.008981$ & $< -0.89$ \\
 $d = 5$, $[1, 6/5]$, $s \in [7/5, 2]$ & $60$ & \multicolumn{2}{c}{$0.051532$ (on $[7/5, 2]$)} & \multicolumn{2}{c}{(covered by $s \ge 2$ below)} \\
@@ -826,8 +830,8 @@ For $p \in [3, 4)$, Theorem~\ref{thm:pointwise} handles $\max_k a_k \ge 2^{-1/2}
 For $p \in (d-4, d-2]$, Theorem~\ref{thm:phase}(2) guarantees $D_d(p) < 1$ (i.e., $C_{d,2}(p) < C_{d,\infty}(p)$), so the balanced weight bound gives hypothesis~(i) of Lemma~\ref{lem:rot-ind} with constant $C_{d,\infty}(p)$; combining Lemma~\ref{lem:rot-ind} with Theorem~\ref{thm:np-all-d} closes all dominant weights ($\max_k a_k > 2^{-1/2}$) on $(d-4, d-2]$.
 Finally, for $p \in [d-2, d-1)$, Theorem~\ref{thm:pointwise} closes all dominant weights directly.
 \end{itemize}
-Finally, for every $p \in (p_d^*, d-1)$, $C_{d,2}(p) > C_{d,\infty}(p)$ and $\Psi_{d,p}(s) < \Psi_{d,p}(2)$ strictly for every $s > 2$ (since $\Psi_{d,p}(s) \le \Psi_{d,p}(\infty) < \Psi_{d,p}(2)$ for all $s \ge s_0$ and strictness holds in H\"older interpolation on $(2, s_0)$).
-Together with the equality characterization in Theorem~\ref{thm:pointwise}, equality holds in \eqref{eq:main-neg} for $p \in (p_d^*, d-1)$ if and only if exactly two weights are nonzero and equal to $2^{-1/2}$.
+Finally, for every $p \in (\max(p_d^*, d-2),\, d-1)$, we have $p > d - 2$ and $C_{d,2}(p) > C_{d,\infty}(p)$, and $\Psi_{d,p}(s) < \Psi_{d,p}(2)$ strictly for every $s > 2$ (for $d \ge 5$, $\Psi_{d,p}(s) \le \Psi_{d,p}(\infty) < \Psi_{d,p}(2)$ for all $s \ge s_0$ and strictness holds in H\"older interpolation on $(2, s_0)$; for $d = 3$ and $p \in (1, 2)$, Proposition~\ref{prop:small-d}(1) certifies strict inequality $\Psi_{3,p}(s) < \Psi_{3,p}(2)$ for all $s > 2$).
+Together with the equality characterization in Theorem~\ref{thm:pointwise} (which requires $p > d - 2$), equality holds in \eqref{eq:main-neg} for every $p \in (\max(p_d^*, d-2),\, d-1)$ if and only if exactly two weights are nonzero and equal to $2^{-1/2}$.
 \end{proof}
 
 Table~\ref{tab:transitions} records certified 20 decimal digit enclosures of the Haagerup phase transitions $q_d^* = -p_d^*$.
@@ -890,7 +894,7 @@ Manuscript Result & Arb / \texttt{mpmath} Verification & Lean 4.36.0 (\texttt{In
 \midrule
 Theorem~\ref{thm:phase} ($D_d$, $q_d^*$) & \texttt{certify\_phase\_transitions} (110 steps), \texttt{hp\_check.py} & \texttt{critical\_ratio\_step\_d\_ge\_3}, \texttt{binomial2\_step\_nat}, \texttt{h\_prime\_zero\_numer\_pos} (integer step and $h'(0)$ numerators) \\
 Theorem~\ref{thm:pointwise} ($p \in [d-2, d-1)$) & \texttt{check\_kummer\_hypergeometric}, \texttt{test\_d3\_exact\_...} & \texttt{hypergeom\_coeff\_nonneg\_ge\_dm2}, \texttt{poch2\_nonneg} (integer Pochhammer nonnegativity core) \\
-Lemma~\ref{lem:rot-ind} and Theorem~\ref{thm:np-all-d} & \texttt{verify\_np\_base\_cases} ($d = 6$ to $23$, Table~\ref{tab:spec}) & \texttt{extended\_concavity\_symmetric} (abstract discrete envelope), \texttt{hypergeom\_coeff\_neg\_in\_d4\_d2}, \texttt{np\_step\_all\_d\_ge\_10} \\
+Lemma~\ref{lem:rot-ind} and Theorem~\ref{thm:np-all-d} & \texttt{verify\_np\_base\_cases} ($d = 6$ to $21$ boxes; $d = 22, 23$ points) & \texttt{extended\_concavity\_symmetric} (abstract discrete envelope), \texttt{hypergeom\_coeff\_neg\_in\_d4\_d2}, \texttt{np\_step\_all\_d\_ge\_10} \\
 Proposition~\ref{prop:d5-large} ($d = 5$ split) & \texttt{verify\_np\_base\_cases} ($d = 5$, $20 + 360$ boxes) & \texttt{np\_base\_d6\_p2\_t0\_exact}, \texttt{np\_base\_d8\_p4\_t0\_strict} (rational boundary identities at $d = 6, 8$) \\
 Lemmas~\ref{lem:rayleigh} and \ref{lem:quad-shift} & \texttt{check\_sturm\_and\_rayleigh}, \texttt{test\_quadratic\_shift} & \texttt{rayleigh\_sigma4\_int}, \texttt{quad\_shift\_int}, \texttt{quad\_shift\_scaled} (cleared denominator integer identities) \\
 Lemma~\ref{lem:sturm-sonin} (Sturm and Sonin) & \texttt{verify\_sturm\_polynomial}, \texttt{check\_sturm\_and\_rayleigh} & \texttt{sturm\_potential\_bound}, \texttt{sturm\_V4\_pos\_at\_31\_20}, \texttt{sturm\_poly\_deriv\_numerator\_pos}, \texttt{sturm\_alternating\_ratio\_lt\_one}, \texttt{sonin\_denom\_bound} \\
