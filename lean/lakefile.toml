@@ -1,0 +1,7 @@
+name = "spherical_khinchin"
+version = "0.1.0"
+defaultTargets = ["SphericalKhinchin"]
+
+[[lean_lib]]
+name = "SphericalKhinchin"
+moreLeanArgs = ["-DwarningAsError=true"]

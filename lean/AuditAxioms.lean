@@ -1,0 +1,33 @@
+import SphericalKhinchin
+
+#print axioms SphericalKhinchin.int_sq_nonneg
+#print axioms SphericalKhinchin.quad_shift_int
+#print axioms SphericalKhinchin.quad_shift_scaled
+#print axioms SphericalKhinchin.reflected_envelope_le
+#print axioms SphericalKhinchin.extended_concavity_symmetric
+#print axioms SphericalKhinchin.rayleigh_sigma4_cleared
+#print axioms SphericalKhinchin.rayleigh_sigma4_int
+#print axioms SphericalKhinchin.sturm_potential_bound
+#print axioms SphericalKhinchin.sturm_poly_deriv_numerator_pos
+#print axioms SphericalKhinchin.sturm_V4_pos_at_31_20
+#print axioms SphericalKhinchin.sturm_alternating_ratio_lt_one
+#print axioms SphericalKhinchin.sturm_V4_neg_control_at_8_5
+#print axioms SphericalKhinchin.sonin_denom_bound
+#print axioms SphericalKhinchin.poch2_nonneg
+#print axioms SphericalKhinchin.hypergeom_coeff_nonneg_ge_dm2
+#print axioms SphericalKhinchin.poch2_pos
+#print axioms SphericalKhinchin.poch2_neg_tail
+#print axioms SphericalKhinchin.hypergeom_coeff_neg_in_d4_d2
+#print axioms SphericalKhinchin.bernoulli_step_nat
+#print axioms SphericalKhinchin.binomial2_step_nat
+#print axioms SphericalKhinchin.nat_lt_of_mul_lt_mul_left
+#print axioms SphericalKhinchin.critical_ratio_step_strict
+#print axioms SphericalKhinchin.critical_ratio_step_d_ge_3
+#print axioms SphericalKhinchin.np_base_d6_p2_t0_exact
+#print axioms SphericalKhinchin.np_base_d8_p4_t0_strict
+#print axioms SphericalKhinchin.np_step_d10_gt_two
+#print axioms SphericalKhinchin.np_step_all_d_ge_10
+#print axioms SphericalKhinchin.all_d50_peak_base_deriv_neg
+#print axioms SphericalKhinchin.all_d50_dlog6_slope_pos
+#print axioms SphericalKhinchin.all_d50_peak_base_lt_one
+#print axioms SphericalKhinchin.all_d50_peak_base_monotone_numer

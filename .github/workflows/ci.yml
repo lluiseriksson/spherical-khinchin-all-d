@@ -1,0 +1,64 @@
+name: Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python verification dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install python-flint mpmath pytest
+      - name: Run zero-float Arb verifier
+        run: python verify/verify_zero_float.py
+      - name: Run 50-digit mpmath verifier
+        run: python verify/hp_check.py
+      - name: Run adversarial pytest suite
+        run: PYTHONPATH=. pytest -v -W error tests/test_verification.py
+
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean 4.36.0 project and audit axioms
+        working-directory: lean
+        run: |
+          lake build
+          AUDIT_OUT="$(lake env lean -DwarningAsError=true AuditAxioms.lean)"
+          echo "$AUDIT_OUT"
+          if echo "$AUDIT_OUT" | grep -qE "Classical\.choice|Lean\.ofReduceBool|Lean\.trustCompiler|sorryAx"; then
+            echo "Forbidden axiom detected!"
+            exit 1
+          fi
+
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern poppler-utils
+      - name: Compile paper and audit zero warnings
+        working-directory: paper
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex
+          pdflatex -interaction=nonstopmode -halt-on-error main.tex
+          if grep -E "Warning|Overfull|Underfull" main.log; then
+            echo "LaTeX warnings or overflows found!"
+            exit 1
+          fi
+          pdfinfo main.pdf
